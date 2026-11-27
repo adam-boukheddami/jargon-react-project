@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
 import { mockApi, type ApiError } from '../mocks/api'
+import LoginField from '../components/LoginField'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -36,14 +37,10 @@ export default function LoginPage() {
         {error && <div className="alert alert--error">{error}</div>}
 
         <form className="stack" onSubmit={onSubmit}>
-          <label className="field">
-            <span>Email</span>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
-          </label>
-          <label className="field">
-            <span>Mot de passe</span>
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          </label>
+
+          <LoginField fieldTitle="Email" inputType="email" value={email} onChangeMethod={setEmail} />
+          <LoginField fieldTitle="Mot de passe" inputType="password" value={password} onChangeMethod={setPassword} />
+
           <button className="btn btn--primary" type="submit" disabled={loading}>
             {loading ? 'Connexion…' : 'Se connecter'}
           </button>
