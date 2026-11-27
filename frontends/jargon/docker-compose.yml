@@ -1,0 +1,5 @@
+services:
+  front-jargon:
+    build: .
+    ports:
+      - "5149:80"

@@ -1,0 +1,281 @@
+# Les 56 fronts bouchonnés (aucun appel au backend)
+services:
+  front-mood-tracker:
+    build: ./mood-tracker
+    ports:
+      - "5101:80"
+
+  front-polls:
+    build: ./polls
+    ports:
+      - "5102:80"
+
+  front-idea-box:
+    build: ./idea-box
+    ports:
+      - "5103:80"
+
+  front-library:
+    build: ./library
+    ports:
+      - "5104:80"
+
+  front-carpool:
+    build: ./carpool
+    ports:
+      - "5105:80"
+
+  front-quiz:
+    build: ./quiz
+    ports:
+      - "5106:80"
+
+  front-goals:
+    build: ./goals
+    ports:
+      - "5107:80"
+
+  front-secret-santa:
+    build: ./secret-santa
+    ports:
+      - "5108:80"
+
+  front-events:
+    build: ./events
+    ports:
+      - "5109:80"
+
+  front-canteen:
+    build: ./canteen
+    ports:
+      - "5110:80"
+
+  front-inventory:
+    build: ./inventory
+    ports:
+      - "5111:80"
+
+  front-quotes:
+    build: ./quotes
+    ports:
+      - "5112:80"
+
+  front-rooms:
+    build: ./rooms
+    ports:
+      - "5113:80"
+
+  front-leaves:
+    build: ./leaves
+    ports:
+      - "5114:80"
+
+  front-expenses:
+    build: ./expenses
+    ports:
+      - "5115:80"
+
+  front-helpdesk:
+    build: ./helpdesk
+    ports:
+      - "5116:80"
+
+  front-kanban:
+    build: ./kanban
+    ports:
+      - "5117:80"
+
+  front-pomodoro:
+    build: ./pomodoro
+    ports:
+      - "5118:80"
+
+  front-timesheets:
+    build: ./timesheets
+    ports:
+      - "5119:80"
+
+  front-onboarding:
+    build: ./onboarding
+    ports:
+      - "5120:80"
+
+  front-directory:
+    build: ./directory
+    ports:
+      - "5121:80"
+
+  front-skills-exchange:
+    build: ./skills-exchange
+    ports:
+      - "5122:80"
+
+  front-training:
+    build: ./training
+    ports:
+      - "5123:80"
+
+  front-kudos:
+    build: ./kudos
+    ports:
+      - "5124:80"
+
+  front-classifieds:
+    build: ./classifieds
+    ports:
+      - "5125:80"
+
+  front-vehicles:
+    build: ./vehicles
+    ports:
+      - "5126:80"
+
+  front-parking:
+    build: ./parking
+    ports:
+      - "5127:80"
+
+  front-group-order:
+    build: ./group-order
+    ports:
+      - "5128:80"
+
+  front-farewell:
+    build: ./farewell
+    ports:
+      - "5129:80"
+
+  front-tournament:
+    build: ./tournament
+    ports:
+      - "5130:80"
+
+  front-on-call:
+    build: ./on-call
+    ports:
+      - "5131:80"
+
+  front-supplies:
+    build: ./supplies
+    ports:
+      - "5132:80"
+
+  front-recruitment:
+    build: ./recruitment
+    ports:
+      - "5133:80"
+
+  front-referral:
+    build: ./referral
+    ports:
+      - "5134:80"
+
+  front-appraisals:
+    build: ./appraisals
+    ports:
+      - "5135:80"
+
+  front-enps:
+    build: ./enps
+    ports:
+      - "5136:80"
+
+  front-knowledge-base:
+    build: ./knowledge-base
+    ports:
+      - "5137:80"
+
+  front-invoicing:
+    build: ./invoicing
+    ports:
+      - "5138:80"
+
+  front-fitness:
+    build: ./fitness
+    ports:
+      - "5139:80"
+
+  front-volunteering:
+    build: ./volunteering
+    ports:
+      - "5140:80"
+
+  front-licenses:
+    build: ./licenses
+    ports:
+      - "5141:80"
+
+  front-badges:
+    build: ./badges
+    ports:
+      - "5142:80"
+
+  front-retro:
+    build: ./retro
+    ports:
+      - "5143:80"
+
+  front-birthdays:
+    build: ./birthdays
+    ports:
+      - "5144:80"
+
+  front-form-builder:
+    build: ./form-builder
+    ports:
+      - "5145:80"
+
+  front-team-budget:
+    build: ./team-budget
+    ports:
+      - "5146:80"
+
+  front-defenses:
+    build: ./defenses
+    ports:
+      - "5147:80"
+
+  front-access-requests:
+    build: ./access-requests
+    ports:
+      - "5148:80"
+
+  front-jargon:
+    build: ./jargon
+    ports:
+      - "5149:80"
+
+  front-meeting-planner:
+    build: ./meeting-planner
+    ports:
+      - "5150:80"
+
+  front-grades:
+    build: ./grades
+    ports:
+      - "5151:80"
+
+  front-timetable:
+    build: ./timetable
+    ports:
+      - "5152:80"
+
+  front-attendance:
+    build: ./attendance
+    ports:
+      - "5153:80"
+
+  front-association:
+    build: ./association
+    ports:
+      - "5154:80"
+
+  front-ticketing:
+    build: ./ticketing
+    ports:
+      - "5155:80"
+
+  front-crm:
+    build: ./crm
+    ports:
+      - "5156:80"
