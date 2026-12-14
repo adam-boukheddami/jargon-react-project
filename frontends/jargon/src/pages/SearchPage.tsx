@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { mockApi, type Suggestion } from '../mocks/api'
+import SearchCombobox from '../components/SearchCombobox'
 
 const DEBOUNCE_MS = 250
 
@@ -72,35 +73,20 @@ export default function SearchPage() {
     <div className="narrow-page stack search-page">
       <h1>Que veut dire… ?</h1>
       <p className="muted">Tapez un acronyme ou un mot du jargon interne.</p>
-      <div className="combobox">
-        <label htmlFor={`${listId}-input`} className="sr-only">Rechercher un terme</label>
-        <input
-          id={`${listId}-input`}
-          className="combobox__input"
-          type="text"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-expanded={open && items.length > 0}
-          aria-controls={`${listId}-list`}
-          aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
-          autoComplete="off"
-          placeholder="ex. MEP, POC, RACI…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={onKeyDown}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
-          onFocus={() => items.length && setOpen(true)}
-        />
-        <ul id={`${listId}-list`} role="listbox" aria-label="Suggestions" className="combobox__list" hidden={!open || items.length === 0}>
-          {items.map((s, i) => (
-            <li key={s.id} id={optionId(i)} role="option" aria-selected={i === active} className={`combobox__option${i === active ? ' combobox__option--active' : ''}`}
-              onMouseDown={(e) => e.preventDefault()} onClick={() => go(s)} onMouseEnter={() => setActive(i)}>
-              <strong>{s.term}</strong>{s.expansion && <span className="muted"> — {s.expansion}</span>}
-            </li>
-          ))}
-        </ul>
-        <div className="sr-only" aria-live="polite" role="status">{announce}</div>
-      </div>
+      <SearchCombobox
+        listId={listId} 
+        open={open} 
+        items={items} 
+        query={query} 
+        active={active} 
+        announce={announce} 
+        optionId={optionId}
+        onKeyDown={onKeyDown}
+        setQuery={setQuery}
+        setActive={setActive}
+        setOpen={setOpen}
+        go={go}
+      ></SearchCombobox>
       {searched && items.length === 0 && (
         <div className="card">
           <p>Aucun terme publié ne commence par « {query} ». La recherche a été signalée aux administrateurs.</p>
