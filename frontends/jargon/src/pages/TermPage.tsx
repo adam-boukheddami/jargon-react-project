@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
 import DefinitionCard from '../components/DefinitionCard'
+import DefinitionForm from '../components/DefinitionForm'
 
 export default function TermPage() {
   const { id = '' } = useParams()
@@ -57,12 +58,7 @@ export default function TermPage() {
       {term.related.length > 0 && (
         <p>Voir aussi : {term.related.map((r, i) => <span key={r.id}>{i > 0 && ', '}<Link to={`/terms/${r.id}`}>{r.term}</Link></span>)}</p>
       )}
-      <form className="card stack" onSubmit={propose}>
-        <h2>Proposer une autre définition</h2>
-        <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Définition" aria-label="Définition" required maxLength={2000} />
-        <input value={example} onChange={(e) => setExample(e.target.value)} placeholder="Exemple d'usage (facultatif)" aria-label="Exemple" />
-        <button className="btn">Envoyer en modération</button>
-      </form>
+      <DefinitionForm text={text} example={example} onChangeText={setText} onChangeInput={setExample} onSubmit={propose}></DefinitionForm>
     </div>
   )
 }
