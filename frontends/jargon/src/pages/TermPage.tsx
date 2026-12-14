@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
+import DefinitionCard from '../components/DefinitionCard'
 
 export default function TermPage() {
   const { id = '' } = useParams()
@@ -50,15 +51,7 @@ export default function TermPage() {
       {error && <div className="alert alert--error">{error}</div>}
       <ol className="definitions">
         {term.definitions.map((d) => (
-          <li key={d.id} className="card stack stack--small">
-            <p>{d.text}</p>
-            {d.example && <p className="example">« {d.example} »</p>}
-            <div className="row row--between">
-              <span className="small muted">par {d.authorName}</span>
-              {d.mine ? <span className="small muted">👍 {d.helpful}</span>
-                : <button className={`btn btn--small${d.votedByMe ? ' btn--primary' : ''}`} aria-pressed={d.votedByMe} onClick={() => toggle(d.id, d.votedByMe)}>👍 Utile ({d.helpful})</button>}
-            </div>
-          </li>
+          <DefinitionCard d={d} toggle={toggle} ></DefinitionCard>
         ))}
       </ol>
       {term.related.length > 0 && (
