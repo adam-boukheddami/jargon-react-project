@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
+import ModerationCard from '../components/ModerationCard'
 
 export default function ModerationPage() {
   const [allowed, setAllowed] = useState<boolean | null>(null)
@@ -39,20 +40,7 @@ export default function ModerationPage() {
       {error && <div className="alert alert--error">{error}</div>}
       {list.length === 0 && <div className="empty">Rien à modérer.</div>}
       {list.map((c) => (
-        <div key={c.id} className="card stack stack--small">
-          <div className="row row--between">
-            <span><strong>{c.term}</strong>{c.expansion && ` — ${c.expansion}`}</span>
-            <span className="badge">{c.kind === 'TERM' ? 'Nouveau terme' : 'Nouvelle définition'}</span>
-          </div>
-          <p>{c.text}</p>
-          {c.example && <p className="example">« {c.example} »</p>}
-          <span className="small muted">Proposé par {c.authorName}</span>
-          <div className="row row--wrap">
-            <button className="btn btn--primary btn--small" onClick={() => run(() => mockApi.approve(c.id))}>Publier</button>
-            <input className="grow" placeholder="Motif du refus" value={reasons[c.id] ?? ''} onChange={(e) => setReasons({ ...reasons, [c.id]: e.target.value })} aria-label="Motif du refus" />
-            <button className="btn btn--danger btn--small" onClick={() => run(() => mockApi.reject(c.id, reasons[c.id] ?? ''))}>Refuser</button>
-          </div>
-        </div>
+        <ModerationCard contribution={c} reasons={reasons} onReasonsChange={setReasons} onClick={run} ></ModerationCard>
       ))}
     </div>
   )
