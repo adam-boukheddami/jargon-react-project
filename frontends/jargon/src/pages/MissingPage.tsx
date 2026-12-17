@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import { mockApi, type ApiError, type MissingDto } from '../mocks/api'
+import { LinkButton } from '../components/ui'
 
 export default function MissingPage() {
   const [list, setList] = useState<MissingDto[] | null>(null)
@@ -25,7 +25,7 @@ export default function MissingPage() {
                 <td><strong>{m.query}</strong></td>
                 <td className="num">{m.hits}</td>
                 <td>{new Date(m.lastAt).toLocaleDateString('fr-FR')}</td>
-                <td><Link className="btn btn--small" to={`/propose?term=${encodeURIComponent(m.query)}`}>Proposer</Link></td>
+                <td><LinkButton size="small" to={`/propose?term=${encodeURIComponent(m.query)}`}>Proposer</LinkButton></td>
               </tr>
             ))}
           </tbody>

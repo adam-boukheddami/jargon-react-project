@@ -1,4 +1,5 @@
 import { type DefinitionDto } from '../mocks/api'
+import { Button } from './ui'
 
 export default function DefinitionCard({d, toggle} : 
     {d : DefinitionDto, toggle: (defId: string, voted: boolean) => void}) 
@@ -10,7 +11,7 @@ export default function DefinitionCard({d, toggle} :
             <div className="row row--between">
               <span className="small muted">par {d.authorName}</span>
               {d.mine ? <span className="small muted">👍 {d.helpful}</span>
-                : <button className={`btn btn--small${d.votedByMe ? ' btn--primary' : ''}`} aria-pressed={d.votedByMe} onClick={() => toggle(d.id, d.votedByMe)}>👍 Utile ({d.helpful})</button>}
+                : <Button variant={d.votedByMe ? 'primary' : 'default'} size="small" aria-pressed={d.votedByMe} onClick={() => toggle(d.id, d.votedByMe)}>👍 Utile ({d.helpful})</Button>}
             </div>
         </li>
     )

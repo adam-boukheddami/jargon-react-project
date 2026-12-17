@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
 import { mockApi, type ApiError } from '../mocks/api'
 import LoginField from '../components/LoginField'
+import { Button } from '../components/ui'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -41,9 +42,9 @@ export default function LoginPage() {
           <LoginField fieldTitle="Email" inputType="email" value={email} onChangeMethod={setEmail} />
           <LoginField fieldTitle="Mot de passe" inputType="password" value={password} onChangeMethod={setPassword} />
 
-          <button className="btn btn--primary" type="submit" disabled={loading}>
+          <Button variant="primary" type="submit" disabled={loading}>
             {loading ? 'Connexion…' : 'Se connecter'}
-          </button>
+          </Button>
         </form>
 
         <div className="login__demo">
@@ -70,16 +71,16 @@ export default function LoginPage() {
                     <code>{a.password}</code>
                   </td>
                   <td>
-                    <button
-                      type="button"
-                      className="btn btn--ghost btn--small"
+                    <Button
+                      variant="ghost"
+                      size="small"
                       onClick={() => {
                         setEmail(a.email)
                         setPassword(a.password)
                       }}
                     >
                       Utiliser
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}

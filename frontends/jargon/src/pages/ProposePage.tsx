@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { mockApi, type ApiError, type TermRequest, type TermSummary } from '../mocks/api'
+import { Button } from '../components/ui'
 
 export default function ProposePage() {
   const navigate = useNavigate()
@@ -41,7 +42,7 @@ export default function ProposePage() {
         </select>
       </label>
       <p className="small muted">Votre proposition sera publiée après validation par un modérateur.</p>
-      <button className="btn btn--primary">Proposer</button>
+      <Button variant="primary" type="submit">Proposer</Button>
     </form>
   )
 }

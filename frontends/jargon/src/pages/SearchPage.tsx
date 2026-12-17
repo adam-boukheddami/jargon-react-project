@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { mockApi, type Suggestion } from '../mocks/api'
 import SearchCombobox from '../components/SearchCombobox'
+import { Button } from '../components/ui'
 
 const DEBOUNCE_MS = 250
 
@@ -90,7 +91,7 @@ export default function SearchPage() {
       {searched && items.length === 0 && (
         <div className="card">
           <p>Aucun terme publié ne commence par « {query} ». La recherche a été signalée aux administrateurs.</p>
-          <button className="btn btn--small" onClick={() => navigate(`/propose?term=${encodeURIComponent(query)}`)}>Proposer « {query} »</button>
+          <Button size="small" onClick={() => navigate(`/propose?term=${encodeURIComponent(query)}`)}>Proposer « {query} »</Button>
         </div>
       )}
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type Page, type TermSummary } from '../mocks/api'
+import { Button } from '../components/ui'
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
@@ -38,9 +39,9 @@ export default function GlossaryPage() {
       )}
       {data && data.totalPages > 1 && (
         <div className="pagination">
-          <button className="btn btn--small" disabled={page === 0} onClick={() => setPage(page - 1)}>Précédent</button>
+          <Button size="small" disabled={page === 0} onClick={() => setPage(page - 1)}>Précédent</Button>
           <span>Page {page + 1} / {data.totalPages}</span>
-          <button className="btn btn--small" disabled={page + 1 >= data.totalPages} onClick={() => setPage(page + 1)}>Suivant</button>
+          <Button size="small" disabled={page + 1 >= data.totalPages} onClick={() => setPage(page + 1)}>Suivant</Button>
         </div>
       )}
     </div>
