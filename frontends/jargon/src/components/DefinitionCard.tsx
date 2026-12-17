@@ -4,7 +4,7 @@ export default function DefinitionCard({d, toggle} :
     {d : DefinitionDto, toggle: (defId: string, voted: boolean) => void}) 
 {
     return (
-        <li key={d.id} className="card stack stack--small">
+        <li className="card stack stack--small">
             <p>{d.text}</p>
             {d.example && <p className="example">« {d.example} »</p>}
             <div className="row row--between">

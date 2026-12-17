@@ -52,7 +52,7 @@ export default function TermPage() {
       {error && <div className="alert alert--error">{error}</div>}
       <ol className="definitions">
         {term.definitions.map((d) => (
-          <DefinitionCard d={d} toggle={toggle} ></DefinitionCard>
+          <DefinitionCard key={d.id} d={d} toggle={toggle} />
         ))}
       </ol>
       {term.related.length > 0 && (

@@ -5,7 +5,6 @@ import ModerationCard from '../components/ModerationCard'
 export default function ModerationPage() {
   const [allowed, setAllowed] = useState<boolean | null>(null)
   const [list, setList] = useState<ContributionDto[]>([])
-  const [reasons, setReasons] = useState<Record<string, string>>({})
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
@@ -40,7 +39,12 @@ export default function ModerationPage() {
       {error && <div className="alert alert--error">{error}</div>}
       {list.length === 0 && <div className="empty">Rien à modérer.</div>}
       {list.map((c) => (
-        <ModerationCard contribution={c} reasons={reasons} onReasonsChange={setReasons} onClick={run} ></ModerationCard>
+        <ModerationCard
+          key={c.id}
+          contribution={c}
+          onApprove={() => run(() => mockApi.approve(c.id))}
+          onReject={(reason) => run(() => mockApi.reject(c.id, reason))}
+        />
       ))}
     </div>
   )
