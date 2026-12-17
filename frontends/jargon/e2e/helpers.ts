@@ -1,10 +1,5 @@
 import { expect, type Page } from '@playwright/test'
 
-/**
- * Se connecte avec un compte de démonstration.
- * L'utilisateur est gardé en mémoire : après la connexion, naviguer avec les liens
- * de l'en-tête plutôt qu'avec page.goto (qui recharge l'application).
- */
 export async function loginAs(page: Page, email: string, password: string) {
   await page.goto('/login')
   await page.getByLabel('Email').fill(email)
