@@ -3,3 +3,4 @@ export { default as UsageExample, type UsageExampleProps } from './UsageExample/
 export { default as DefinitionList, type DefinitionListProps } from './DefinitionList/DefinitionList'
 export { default as DefinitionForm, type DefinitionFormProps, type DefinitionFormValues } from './DefinitionForm/DefinitionForm'
 export { default as TermHeader, type TermHeaderProps } from './TermHeader/TermHeader'
+export { default as RelatedTerms, type RelatedTermsProps } from './RelatedTerms/RelatedTerms'

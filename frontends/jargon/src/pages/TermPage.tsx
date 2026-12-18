@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
-import { DefinitionForm, DefinitionList, TermHeader, type DefinitionFormValues } from '../components/term'
+import { DefinitionForm, DefinitionList, RelatedTerms, TermHeader, type DefinitionFormValues } from '../components/term'
 import { Alert, Loading } from '../components/ui'
 
 export default function TermPage() {
@@ -50,9 +50,7 @@ export default function TermPage() {
       {message && <Alert variant="success">{message}</Alert>}
       {error && <Alert variant="error">{error}</Alert>}
       <DefinitionList definitions={term.definitions} onToggleVote={(d) => toggle(d.id, d.votedByMe)} />
-      {term.related.length > 0 && (
-        <p>Voir aussi : {term.related.map((r, i) => <span key={r.id}>{i > 0 && ', '}<Link to={`/terms/${r.id}`}>{r.term}</Link></span>)}</p>
-      )}
+      <RelatedTerms related={term.related} />
       <DefinitionForm onSubmit={propose} />
     </div>
   )
