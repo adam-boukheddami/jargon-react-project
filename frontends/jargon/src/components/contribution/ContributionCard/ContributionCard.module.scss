@@ -1,0 +1,23 @@
+@use '../../../styles/tokens' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.kind {
+  font-size: 0.85rem;
+  color: $text-muted;
+}
+
+.text {
+  font-size: 0.85rem;
+}
+
+.reason {
+  font-size: 0.85rem;
+  color: $danger;
+}
