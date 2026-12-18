@@ -10,10 +10,15 @@ export default function ModerationPage() {
   const [reload, setReload] = useState(0)
 
   useEffect(() => {
+    let stale = false
     mockApi.myRoles().then((r) => {
+      if (stale) return
       setAllowed(r.includes('MODERATOR'))
-      if (r.includes('MODERATOR')) mockApi.moderation().then(setList).catch((e: ApiError) => setError(e.message))
-    }).catch(() => setAllowed(false))
+      if (r.includes('MODERATOR')) mockApi.moderation()
+        .then((l) => { if (!stale) setList(l) })
+        .catch((e: ApiError) => { if (!stale) setError(e.message) })
+    }).catch(() => { if (!stale) setAllowed(false) })
+    return () => { stale = true }
   }, [reload])
 
   async function run(action: () => Promise<ContributionDto>) {

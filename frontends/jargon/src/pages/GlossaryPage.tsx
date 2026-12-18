@@ -13,7 +13,11 @@ export default function GlossaryPage() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    mockApi.listTerms(search, letter, page, 20).then(setData).catch((e: ApiError) => setError(e.message))
+    let stale = false
+    mockApi.listTerms(search, letter, page, 20)
+      .then((d) => { if (!stale) setData(d) })
+      .catch((e: ApiError) => { if (!stale) setError(e.message) })
+    return () => { stale = true }
   }, [search, letter, page])
 
   return (

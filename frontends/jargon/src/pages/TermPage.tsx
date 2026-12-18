@@ -14,7 +14,11 @@ export default function TermPage() {
   const [reload, setReload] = useState(0)
 
   useEffect(() => {
-    mockApi.getTerm(id).then(setTerm).catch((e: ApiError) => setError(e.message))
+    let stale = false
+    mockApi.getTerm(id)
+      .then((t) => { if (!stale) setTerm(t) })
+      .catch((e: ApiError) => { if (!stale) setError(e.message) })
+    return () => { stale = true }
   }, [id, reload])
 
   async function toggle(defId: string, voted: boolean) {
