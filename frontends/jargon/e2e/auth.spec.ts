@@ -11,7 +11,7 @@ test('refuse un mauvais mot de passe', async ({ page }) => {
   await page.getByLabel('Email').fill('alice@example.com')
   await page.getByLabel('Mot de passe').fill('mauvais')
   await page.getByRole('button', { name: 'Se connecter' }).click()
-  await expect(page.locator('.alert--error')).toBeVisible()
+  await expect(page.getByRole('alert')).toBeVisible()
   await expect(page).toHaveURL('/login')
 })
 

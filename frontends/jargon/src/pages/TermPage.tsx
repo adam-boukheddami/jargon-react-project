@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
 import DefinitionCard from '../components/DefinitionCard'
 import DefinitionForm from '../components/DefinitionForm'
+import { Alert } from '../components/ui'
 
 export default function TermPage() {
   const { id = '' } = useParams()
@@ -45,15 +46,15 @@ export default function TermPage() {
     }
   }
 
-  if (!term) return error ? <div className="alert alert--error">{error}</div> : <div className="loading">Chargement…</div>
+  if (!term) return error ? <Alert variant="error">{error}</Alert> : <div className="loading">Chargement…</div>
 
   return (
     <div className="narrow-page stack">
       <Link to="/glossary" className="small">← Glossaire</Link>
       <h1 className="term-title">{term.term}{term.expansion && <span className="term-title__expansion">{term.expansion}</span>}</h1>
       {term.teamOfOrigin && <span className="small muted">Origine : {term.teamOfOrigin}</span>}
-      {message && <div className="alert alert--success">{message}</div>}
-      {error && <div className="alert alert--error">{error}</div>}
+      {message && <Alert variant="success">{message}</Alert>}
+      {error && <Alert variant="error">{error}</Alert>}
       <ol className="definitions">
         {term.definitions.map((d) => (
           <DefinitionCard key={d.id} d={d} toggle={toggle} />

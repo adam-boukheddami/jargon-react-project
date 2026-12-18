@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
 import { mockApi, type ApiError } from '../mocks/api'
 import LoginField from '../components/LoginField'
-import { Badge, Button } from '../components/ui'
+import { Alert, Badge, Button } from '../components/ui'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -35,7 +35,7 @@ export default function LoginPage() {
         <h1 className="login__title">Jargon</h1>
         <p className="muted">Le glossaire collectif des acronymes</p>
 
-        {error && <div className="alert alert--error">{error}</div>}
+        {error && <Alert variant="error">{error}</Alert>}
 
         <form className="stack" onSubmit={onSubmit}>
 

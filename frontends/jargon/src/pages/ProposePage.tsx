@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { mockApi, type ApiError, type TermRequest, type TermSummary } from '../mocks/api'
-import { Button } from '../components/ui'
+import { Alert, Button } from '../components/ui'
 
 export default function ProposePage() {
   const navigate = useNavigate()
@@ -28,7 +28,7 @@ export default function ProposePage() {
   return (
     <form className="narrow-page card stack" onSubmit={onSubmit}>
       <h1>Proposer un terme</h1>
-      {error && <div className="alert alert--error">{error.fields ? Object.values(error.fields).join(' · ') : error.message}</div>}
+      {error && <Alert variant="error">{error.fields ? Object.values(error.fields).join(' · ') : error.message}</Alert>}
       <div className="form-grid">
         <label className="field"><span>Terme</span><input value={form.term} onChange={(e) => setForm({ ...form, term: e.target.value })} required maxLength={60} /></label>
         <label className="field"><span>Forme développée</span><input value={form.expansion} onChange={(e) => setForm({ ...form, expansion: e.target.value })} maxLength={200} /></label>

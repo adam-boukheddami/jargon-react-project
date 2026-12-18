@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type Page, type TermSummary } from '../mocks/api'
-import { Badge, Button } from '../components/ui'
+import { Alert, Badge, Button } from '../components/ui'
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
@@ -30,7 +30,7 @@ export default function GlossaryPage() {
         <button className={`letter${letter === '' ? ' letter--active' : ''}`} aria-pressed={letter === ''} onClick={() => { setLetter(''); setPage(0) }}>Tous</button>
         {LETTERS.map((l) => <button key={l} className={`letter${letter === l ? ' letter--active' : ''}`} aria-pressed={letter === l} onClick={() => { setLetter(l); setPage(0) }}>{l}</button>)}
       </nav>
-      {error && <div className="alert alert--error">{error}</div>}
+      {error && <Alert variant="error">{error}</Alert>}
       {!data ? <div className="loading">Chargement…</div> : data.content.length === 0 ? <div className="empty">Aucun terme.</div> : (
         <dl className="glossary">
           {data.content.map((t) => (

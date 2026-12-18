@@ -33,16 +33,16 @@ test('modération : refus sans motif impossible, puis publication', async ({ pag
 
   const kpi = page.locator('.card', { hasText: 'KPI' })
   await kpi.getByRole('button', { name: 'Refuser' }).click()
-  await expect(page.locator('.alert--error')).toBeVisible()
+  await expect(page.getByRole('alert')).toBeVisible()
 
   await kpi.getByRole('button', { name: 'Publier' }).click()
-  await expect(page.locator('.alert--success')).toHaveText('« KPI » : publié.')
+  await expect(page.getByRole('status')).toHaveText('« KPI » : publié.')
   await expect(page.locator('.card', { hasText: 'KPI' })).toHaveCount(0)
 
   const sla = page.locator('.card', { hasText: 'SLA' })
   await sla.getByLabel('Motif du refus').fill('Doublon')
   await sla.getByRole('button', { name: 'Refuser' }).click()
-  await expect(page.locator('.alert--success')).toHaveText('« SLA » : refusé.')
+  await expect(page.getByRole('status')).toHaveText('« SLA » : refusé.')
   await expect(page.getByText('Rien à modérer.')).toBeVisible()
 })
 
