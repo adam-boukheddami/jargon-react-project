@@ -1,0 +1,8 @@
+@use '../../../styles/tokens' as *;
+
+.definitions {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding-left: $space-3;
+}
