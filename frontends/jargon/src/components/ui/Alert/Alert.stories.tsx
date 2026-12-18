@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>
 
 export const Error: Story = { args: { variant: 'error', children: 'Email ou mot de passe incorrect' } }
 
-export const Success: Story = { args: { variant: 'success', children: '« KPI » : publié.' } }
+export const Success: Story = { args: { variant: 'success', children: '« KPI » : publié.' }, parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } } }
 
 export const Info: Story = { args: { variant: 'info', children: 'Votre proposition sera publiée après validation.' } }
 

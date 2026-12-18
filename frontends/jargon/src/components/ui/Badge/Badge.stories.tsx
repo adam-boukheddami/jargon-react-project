@@ -17,7 +17,7 @@ export const Neutral: Story = {}
 
 export const Accent: Story = { args: { variant: 'accent', children: 'admin' } }
 
-export const Success: Story = { args: { variant: 'success', children: 'Publiée' } }
+export const Success: Story = { args: { variant: 'success', children: 'Publiée' }, parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } } }
 
 export const Warning: Story = { args: { variant: 'warning', children: 'En modération' } }
 

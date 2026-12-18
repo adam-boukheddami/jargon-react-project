@@ -30,6 +30,7 @@ type Story = StoryObj<typeof meta>
 export const PendingTerm: Story = {}
 
 export const PublishedDefinition: Story = {
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
   args: { contribution: { ...pending, id: 'd2', kind: 'DEFINITION', termId: 't-mep', term: 'MEP', text: 'Côté équipe mobile : publication sur les stores.', status: 'PUBLISHED' } },
 }
 

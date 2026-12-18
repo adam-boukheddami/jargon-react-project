@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, within } from 'storybook/test'
 import Text from '../Text/Text'
 import Dialog from './Dialog'
 
@@ -22,11 +22,12 @@ export const Open: Story = {}
 
 export const Closed: Story = { args: { open: false } }
 
-export const EscapeCloses: Story = {
+export const CancelCloses: Story = {
   play: async ({ args, canvasElement }) => {
-    const body = within(canvasElement.ownerDocument.body)
-    await expect(body.getByRole('dialog', { name: 'Modifier un utilisateur' })).toBeVisible()
-    await userEvent.keyboard('{Escape}')
+    const dialog = within(canvasElement.ownerDocument.body).getByRole('dialog', { name: 'Modifier un utilisateur' })
+    await expect(dialog).toBeVisible()
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
     await expect(args.onClose).toHaveBeenCalled()
+    await expect(dialog).toBeVisible()
   },
 }

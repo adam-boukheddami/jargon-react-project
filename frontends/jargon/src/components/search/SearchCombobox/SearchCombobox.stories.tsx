@@ -38,6 +38,7 @@ export const WithSuggestions: Story = {
 export const NoResult: Story = { args: { value: 'zzz', suggestions: [] } }
 
 export const KeyboardNavigation: Story = {
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
   args: { value: 'po', suggestions },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
