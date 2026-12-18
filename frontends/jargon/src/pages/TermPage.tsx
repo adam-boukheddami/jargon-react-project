@@ -1,15 +1,12 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
-import { DefinitionList } from '../components/term'
-import DefinitionForm from '../components/DefinitionForm'
+import { DefinitionForm, DefinitionList, type DefinitionFormValues } from '../components/term'
 import { Alert, Loading } from '../components/ui'
 
 export default function TermPage() {
   const { id = '' } = useParams()
   const [term, setTerm] = useState<TermDto | null>(null)
-  const [text, setText] = useState('')
-  const [example, setExample] = useState('')
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
@@ -32,17 +29,16 @@ export default function TermPage() {
     }
   }
 
-  async function propose(event: FormEvent) {
-    event.preventDefault()
+  async function propose({ text, example }: DefinitionFormValues) {
     setError(null)
     try {
       await mockApi.proposeDefinition(id, text, example)
-      setText('')
-      setExample('')
       setMessage('Définition envoyée en modération.')
+      return true
     } catch (e) {
       const err = e as ApiError
       setError(err.fields ? Object.values(err.fields).join(' · ') : err.message)
+      return false
     }
   }
 
@@ -59,7 +55,7 @@ export default function TermPage() {
       {term.related.length > 0 && (
         <p>Voir aussi : {term.related.map((r, i) => <span key={r.id}>{i > 0 && ', '}<Link to={`/terms/${r.id}`}>{r.term}</Link></span>)}</p>
       )}
-      <DefinitionForm text={text} example={example} onChangeText={setText} onChangeInput={setExample} onSubmit={propose}></DefinitionForm>
+      <DefinitionForm onSubmit={propose} />
     </div>
   )
 }
