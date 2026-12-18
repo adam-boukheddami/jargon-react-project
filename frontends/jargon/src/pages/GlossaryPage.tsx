@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import { mockApi, type ApiError, type Page, type TermSummary } from '../mocks/api'
-import { LetterFilter } from '../components/glossary'
-import { Alert, Badge, Empty, Loading, Pagination } from '../components/ui'
+import { GlossaryList, LetterFilter } from '../components/glossary'
+import { Alert, Loading, Pagination } from '../components/ui'
 
 export default function GlossaryPage() {
   const [letter, setLetter] = useState('')
@@ -27,16 +26,7 @@ export default function GlossaryPage() {
       </div>
       <LetterFilter value={letter} onChange={(l) => { setLetter(l); setPage(0) }} />
       {error && <Alert variant="error">{error}</Alert>}
-      {!data ? <Loading /> : data.content.length === 0 ? <Empty>Aucun terme.</Empty> : (
-        <dl className="glossary">
-          {data.content.map((t) => (
-            <div key={t.id} className="glossary__item">
-              <dt><Link to={`/terms/${t.id}`}>{t.term}</Link>{t.teamOfOrigin && <Badge>{t.teamOfOrigin}</Badge>}</dt>
-              <dd>{t.expansion ?? <span className="muted">—</span>} <span className="small muted">· {t.definitions} définition{t.definitions > 1 ? 's' : ''}</span></dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      {data ? <GlossaryList terms={data.content} /> : <Loading />}
       {data && <Pagination page={page} totalPages={data.totalPages} onPageChange={setPage} />}
     </div>
   )

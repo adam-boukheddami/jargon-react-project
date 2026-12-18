@@ -1,0 +1,31 @@
+@use '../../../styles/tokens' as *;
+
+.glossary {
+  margin: 0;
+
+  dt {
+    display: flex;
+    gap: $space-2;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.item {
+  padding: $space-2 0;
+  border-bottom: 1px solid $border;
+}
+
+.missing {
+  color: $text-muted;
+}
+
+.count {
+  font-size: 0.85rem;
+  color: $text-muted;
+}

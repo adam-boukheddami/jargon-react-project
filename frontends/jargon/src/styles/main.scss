@@ -453,26 +453,3 @@ dl.details {
 .search-page {
   padding-top: $space-4;
 }
-
-// ---------- Page : Glossaire ----------
-
-.glossary {
-  margin: 0;
-
-  &__item {
-    padding: $space-2 0;
-    border-bottom: 1px solid $border;
-  }
-
-  dt {
-    display: flex;
-    gap: $space-2;
-    align-items: center;
-    font-size: 1.1rem;
-    font-weight: 800;
-  }
-
-  dd {
-    margin: 0;
-  }
-}
