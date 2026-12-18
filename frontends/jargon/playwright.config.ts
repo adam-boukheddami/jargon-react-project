@@ -25,6 +25,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], baseURL: BACKEND_FRONT },
     },
     {
+      name: 'resilience',
+      testMatch: /resilience\.spec\.ts/,
+      dependencies: ['backend'],
+      use: { ...devices['Desktop Chrome'], baseURL: BACKEND_FRONT },
+    },
+    {
       name: 'mock',
       testMatch: /visual\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], baseURL: MOCK_FRONT },

@@ -49,3 +49,11 @@ export async function pendingByText(text: string): Promise<Contribution | undefi
   const list = await call<Contribution[]>('GET', '/api/jargon/moderation', await tokenFor('mod@example.com'))
   return list.find((c) => c.text === text || c.term === text)
 }
+
+export async function simulate(setting: 'latency' | 'failure', body: Record<string, unknown>): Promise<void> {
+  await call('PUT', `/api/simulation/${setting}`, await tokenFor('admin@example.com'), body)
+}
+
+export async function resetSimulation(): Promise<void> {
+  await call('DELETE', '/api/simulation', await tokenFor('admin@example.com'))
+}
