@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { mockApi, type UserDto } from './mocks/api'
-import { Badge, Button } from './components/ui'
+import { AppHeader } from './components/layout'
 import GlossaryPage from './pages/GlossaryPage'
 import LoginPage from './pages/LoginPage'
 import MinePage from './pages/MinePage'
@@ -47,22 +47,7 @@ function Layout({ children }: { children: ReactNode }) {
   if (!user) return <>{children}</>
   return (
     <div className="app">
-      <header className="app-header">
-        <div className="app-header__brand">Jargon</div>
-        <nav className="app-header__nav">
-          <NavLink to="/" end>Recherche</NavLink>
-          <NavLink to="/glossary">Glossaire A–Z</NavLink>
-          <NavLink to="/propose">Proposer un terme</NavLink>
-          <NavLink to="/mine">Mes contributions</NavLink>
-          <NavLink to="/moderation">Modération</NavLink>
-          {user.role === 'ADMIN' && <NavLink to="/missing">Manques</NavLink>}
-        </nav>
-        <div className="app-header__user">
-          <span className="app-header__name">{user.displayName}</span>
-          {user.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
-          <Button variant="ghost" size="small" onClick={logout}>Déconnexion</Button>
-        </div>
-      </header>
+      <AppHeader user={user} onLogout={logout} />
       <main className="app-main">{children}</main>
     </div>
   )
