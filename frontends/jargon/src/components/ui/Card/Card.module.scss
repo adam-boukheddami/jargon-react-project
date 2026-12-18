@@ -1,0 +1,23 @@
+@use '../../../styles/tokens' as *;
+
+.card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: $space-5;
+}
+
+.gap-normal,
+.gap-small {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-normal {
+  gap: $space-4;
+}
+
+.gap-small {
+  gap: $space-2;
+}

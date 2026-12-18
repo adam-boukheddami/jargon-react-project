@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { type ContributionDto } from '../mocks/api'
-import { Badge, Button } from './ui'
+import { Badge, Button, Card } from './ui'
 
 export default function ModerationCard({contribution, onApprove, onReject}
     : {contribution: ContributionDto,
@@ -10,7 +10,7 @@ export default function ModerationCard({contribution, onApprove, onReject}
     const [reason, setReason] = useState('')
 
     return (
-        <div className="card stack stack--small">
+        <Card as="article" gap="small">
             <div className="row row--between">
                 <span><strong>{contribution.term}</strong>{contribution.expansion && ` — ${contribution.expansion}`}</span>
                 <Badge>{contribution.kind === 'TERM' ? 'Nouveau terme' : 'Nouvelle définition'}</Badge>
@@ -23,6 +23,6 @@ export default function ModerationCard({contribution, onApprove, onReject}
                 <input className="grow" placeholder="Motif du refus" value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Motif du refus" />
                 <Button variant="danger" size="small" onClick={() => onReject(reason)}>Refuser</Button>
             </div>
-        </div>
+        </Card>
     )
 }

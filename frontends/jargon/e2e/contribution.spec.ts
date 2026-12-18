@@ -24,22 +24,22 @@ test('proposer un terme puis le retrouver dans ses contributions', async ({ page
   await page.getByRole('button', { name: 'Proposer' }).click()
 
   await expect(page).toHaveURL('/mine')
-  await expect(page.locator('.card', { hasText: 'OKR' })).toContainText('En modération')
+  await expect(page.getByRole('article').filter({ hasText: 'OKR' })).toContainText('En modération')
 })
 
 test('modération : refus sans motif impossible, puis publication', async ({ page }) => {
   await loginAs(page, 'mod@example.com', 'mod123')
   await goTo(page, 'Modération')
 
-  const kpi = page.locator('.card', { hasText: 'KPI' })
+  const kpi = page.getByRole('article').filter({ hasText: 'KPI' })
   await kpi.getByRole('button', { name: 'Refuser' }).click()
   await expect(page.getByRole('alert')).toBeVisible()
 
   await kpi.getByRole('button', { name: 'Publier' }).click()
   await expect(page.getByRole('status')).toHaveText('« KPI » : publié.')
-  await expect(page.locator('.card', { hasText: 'KPI' })).toHaveCount(0)
+  await expect(page.getByRole('article').filter({ hasText: 'KPI' })).toHaveCount(0)
 
-  const sla = page.locator('.card', { hasText: 'SLA' })
+  const sla = page.getByRole('article').filter({ hasText: 'SLA' })
   await sla.getByLabel('Motif du refus').fill('Doublon')
   await sla.getByRole('button', { name: 'Refuser' }).click()
   await expect(page.getByRole('status')).toHaveText('« SLA » : refusé.')
