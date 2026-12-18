@@ -1,0 +1,56 @@
+@use '../../../styles/tokens' as *;
+
+.combobox {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  font-size: 1.3rem;
+  padding: $space-3;
+}
+
+.list {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: $space-1 0 0;
+  padding: $space-1 0;
+  list-style: none;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+.option {
+  padding: $space-2 $space-3;
+  cursor: pointer;
+}
+
+.expansion {
+  color: $text-muted;
+}
+
+.active {
+  background: $accent;
+  color: #fff;
+
+  .expansion {
+    color: rgba(#fff, 0.85);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

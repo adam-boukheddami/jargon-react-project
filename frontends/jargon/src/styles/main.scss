@@ -448,63 +448,10 @@ dl.details {
   }
 }
 
-// ---------- Commun ----------
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 // ---------- Page : Recherche (combobox) ----------
 
 .search-page {
   padding-top: $space-4;
-}
-
-.combobox {
-  position: relative;
-
-  &__input {
-    width: 100%;
-    font-size: 1.3rem;
-    padding: $space-3;
-  }
-
-  &__list {
-    position: absolute;
-    z-index: 10;
-    top: 100%;
-    left: 0;
-    right: 0;
-    margin: $space-1 0 0;
-    padding: $space-1 0;
-    list-style: none;
-    background: $surface;
-    border: 1px solid $border;
-    border-radius: $radius;
-    box-shadow: $shadow;
-  }
-
-  &__option {
-    padding: $space-2 $space-3;
-    cursor: pointer;
-
-    &--active {
-      background: $accent;
-      color: #fff;
-
-      .muted {
-        color: rgba(#fff, 0.85);
-      }
-    }
-  }
 }
 
 // ---------- Page : Glossaire ----------
