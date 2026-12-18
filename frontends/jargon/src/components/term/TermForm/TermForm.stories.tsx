@@ -12,7 +12,7 @@ const relatedOptions: TermSummary[] = [
 const meta = {
   title: 'Term/TermForm',
   component: TermForm,
-  args: { relatedOptions, onSubmit: fn() },
+  args: { relatedOptions, onSubmit: fn(async () => undefined) },
 } satisfies Meta<typeof TermForm>
 
 export default meta
@@ -24,6 +24,10 @@ export const Prefilled: Story = { args: { initialTerm: 'OKR' } }
 
 export const WithError: Story = { args: { initialTerm: 'MEP', error: 'Ce terme existe déjà' } }
 
+export const WithFieldErrors: Story = {
+  args: { fieldErrors: { term: 'ne doit pas être vide', definition: '2000 caractères maximum' } },
+}
+
 export const NoRelatedTerms: Story = { args: { relatedOptions: [] } }
 
 export const Submit: Story = {
@@ -34,5 +38,15 @@ export const Submit: Story = {
     await userEvent.selectOptions(canvas.getByLabelText('Termes liés'), ['t-po'])
     await userEvent.click(canvas.getByRole('button', { name: 'Proposer' }))
     await expect(args.onSubmit).toHaveBeenCalledWith({ term: 'OKR', expansion: '', teamOfOrigin: '', definition: 'Objectifs et résultats clés', example: '', relatedTermIds: ['t-po'] })
+  },
+}
+
+export const Pending: Story = {
+  args: { initialTerm: 'OKR', onSubmit: fn(() => new Promise<void>(() => undefined)) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(canvas.getByLabelText('Définition'), 'Objectifs et résultats clés')
+    await userEvent.click(canvas.getByRole('button', { name: 'Proposer' }))
+    await expect(canvas.getByRole('button', { name: 'Envoi…' })).toBeDisabled()
   },
 }

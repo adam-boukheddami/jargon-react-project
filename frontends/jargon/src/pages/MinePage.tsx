@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { api, errorMessage, type ContributionDto } from '../api'
+import { api } from '../api'
 import { ContributionCard } from '../components/contribution'
-import { Alert, Empty, Loading, Page } from '../components/ui'
+import { Empty, LoadError, Loading, Page } from '../components/ui'
+import { useResource } from '../hooks/useResource'
 
 export default function MinePage() {
-  const [list, setList] = useState<ContributionDto[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const { data: list, error, reload } = useResource(() => api.myContributions(), [])
 
-  useEffect(() => {
-    api.myContributions().then(setList).catch((e) => setError(errorMessage(e)))
-  }, [])
-
-  if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />
+  if (!list) return error ? <LoadError message={error} onRetry={reload} /> : <Loading />
 
   return (
     <Page narrow>

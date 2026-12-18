@@ -1,29 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useParams } from 'react-router'
-import { api, errorMessage, type TermDto } from '../api'
+import { api, errorMessage } from '../api'
 import { DefinitionForm, DefinitionList, RelatedTerms, TermHeader, type DefinitionFormValues } from '../components/term'
-import { Alert, Loading, Page } from '../components/ui'
+import { Alert, LoadError, Loading, Page } from '../components/ui'
+import { useResource } from '../hooks/useResource'
 
 export default function TermPage() {
   const { id = '' } = useParams()
-  const [term, setTerm] = useState<TermDto | null>(null)
+  const { data: term, error: loadError, reload, setData } = useResource(() => api.getTerm(id), [id])
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [reload, setReload] = useState(0)
-
-  useEffect(() => {
-    let stale = false
-    api.getTerm(id)
-      .then((t) => { if (!stale) setTerm(t) })
-      .catch((e) => { if (!stale) setError(errorMessage(e)) })
-    return () => { stale = true }
-  }, [id, reload])
 
   async function toggle(defId: string, voted: boolean) {
     setError(null)
     try {
       await (voted ? api.unvote(defId) : api.vote(defId))
-      setReload((n) => n + 1)
+      setData(await api.getTerm(id))
     } catch (e) {
       setError(errorMessage(e))
     }
@@ -41,7 +33,7 @@ export default function TermPage() {
     }
   }
 
-  if (!term) return error ? <Alert variant="error">{error}</Alert> : <Loading />
+  if (!term) return loadError ? <LoadError message={loadError} onRetry={reload} /> : <Loading />
 
   return (
     <Page narrow>

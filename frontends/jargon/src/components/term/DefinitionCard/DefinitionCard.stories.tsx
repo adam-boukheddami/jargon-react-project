@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import DefinitionCard from './DefinitionCard'
 
 const meta = {
@@ -15,7 +15,7 @@ const meta = {
       votedByMe: false,
       mine: false,
     },
-    onToggleVote: fn(),
+    onToggleVote: fn(async () => undefined),
   },
   decorators: [(Story) => <ol><Story /></ol>],
 } satisfies Meta<typeof DefinitionCard>
@@ -32,3 +32,12 @@ export const Mine: Story = { args: { definition: { ...meta.args.definition, mine
 export const WithoutExample: Story = { args: { definition: { ...meta.args.definition, example: null } } }
 
 export const NoVotes: Story = { args: { definition: { ...meta.args.definition, helpful: 0, example: null } } }
+
+export const VotePending: Story = {
+  args: { onToggleVote: fn(() => new Promise<void>(() => undefined)) },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: /Utile/ })
+    await userEvent.click(button)
+    await expect(button).toBeDisabled()
+  },
+}

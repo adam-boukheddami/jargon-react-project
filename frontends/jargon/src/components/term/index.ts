@@ -4,4 +4,4 @@ export { default as DefinitionList, type DefinitionListProps } from './Definitio
 export { default as DefinitionForm, type DefinitionFormProps, type DefinitionFormValues } from './DefinitionForm/DefinitionForm'
 export { default as TermHeader, type TermHeaderProps } from './TermHeader/TermHeader'
 export { default as RelatedTerms, type RelatedTermsProps } from './RelatedTerms/RelatedTerms'
-export { default as TermForm, type TermFormProps } from './TermForm/TermForm'
+export { default as TermForm, type TermFormErrors, type TermFormProps } from './TermForm/TermForm'

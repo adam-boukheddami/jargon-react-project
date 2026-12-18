@@ -20,7 +20,7 @@ const newTerm: ContributionDto = {
 const meta = {
   title: 'Moderation/ModerationCard',
   component: ModerationCard,
-  args: { contribution: newTerm, onApprove: fn(), onReject: fn() },
+  args: { contribution: newTerm, onApprove: fn(async () => undefined), onReject: fn(async () => undefined) },
 } satisfies Meta<typeof ModerationCard>
 
 export default meta
@@ -55,5 +55,15 @@ export const Approve: Story = {
   play: async ({ args, canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Publier' }))
     await expect(args.onApprove).toHaveBeenCalled()
+  },
+}
+
+export const Pending: Story = {
+  args: { onApprove: fn(() => new Promise<void>(() => undefined)) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Publier' }))
+    await expect(canvas.getByRole('button', { name: 'Publication…' })).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Refuser' })).toBeDisabled()
   },
 }

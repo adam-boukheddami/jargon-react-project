@@ -34,7 +34,7 @@ export default function LoginForm({ initialValues = { email: '', password: '' },
 
       <form className={styles.form} onSubmit={submit}>
         <TextField label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
-        <TextField label="Mot de passe" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoFocus />
+        <TextField label="Mot de passe" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
 
         <Button variant="primary" type="submit" disabled={pending}>
           {pending ? 'Connexion…' : 'Se connecter'}

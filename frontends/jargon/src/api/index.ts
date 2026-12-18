@@ -12,6 +12,6 @@ const mockAdapter: Api = { ...mockApi, restore: async () => null, hasStoredSessi
 
 export const api: Api = usingMock ? mockAdapter : httpApi
 
-export { errorMessage, isApiError } from './errors'
+export { errorMessage, isApiError, splitErrors } from './errors'
 export { onSessionExpired } from './session'
 export type * from './types'

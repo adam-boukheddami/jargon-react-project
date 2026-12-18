@@ -33,3 +33,13 @@ export const SubmitFailure: Story = {
     await expect(canvas.getByLabelText('Définition')).toHaveValue('Texte refusé')
   },
 }
+
+export const Pending: Story = {
+  args: { onSubmit: fn(() => new Promise<boolean>(() => undefined)) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(canvas.getByLabelText('Définition'), 'Mise en production')
+    await userEvent.click(canvas.getByRole('button', { name: 'Envoyer en modération' }))
+    await expect(canvas.getByRole('button', { name: 'Envoi…' })).toBeDisabled()
+  },
+}

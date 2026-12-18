@@ -12,7 +12,7 @@ const definitions: DefinitionDto[] = [
 const meta = {
   title: 'Term/DefinitionList',
   component: DefinitionList,
-  args: { definitions, onToggleVote: fn() },
+  args: { definitions, onToggleVote: fn(async () => undefined) },
 } satisfies Meta<typeof DefinitionList>
 
 export default meta

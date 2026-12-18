@@ -4,7 +4,7 @@ import styles from './DefinitionList.module.scss'
 
 export interface DefinitionListProps {
   definitions: DefinitionDto[]
-  onToggleVote: (definition: DefinitionDto) => void
+  onToggleVote: (definition: DefinitionDto) => Promise<void>
 }
 
 export default function DefinitionList({ definitions, onToggleVote }: DefinitionListProps) {

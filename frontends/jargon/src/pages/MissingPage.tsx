@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
-import { api, errorMessage, type MissingDto } from '../api'
-import { Alert, Empty, LinkButton, Loading, Page, Table, Text, type TableColumn } from '../components/ui'
+import { api, type MissingDto } from '../api'
+import { Empty, LinkButton, LoadError, Loading, Page, Table, Text, type TableColumn } from '../components/ui'
+import { useResource } from '../hooks/useResource'
 
 const columns: TableColumn<MissingDto>[] = [
   { header: 'Recherche', cell: (m) => <strong>{m.query}</strong> },
@@ -10,14 +10,9 @@ const columns: TableColumn<MissingDto>[] = [
 ]
 
 export default function MissingPage() {
-  const [list, setList] = useState<MissingDto[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const { data: list, error, reload } = useResource(() => api.missingSearches(), [])
 
-  useEffect(() => {
-    api.missingSearches().then(setList).catch((e) => setError(errorMessage(e)))
-  }, [])
-
-  if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />
+  if (!list) return error ? <LoadError message={error} onRetry={reload} /> : <Loading />
 
   return (
     <Page narrow>
