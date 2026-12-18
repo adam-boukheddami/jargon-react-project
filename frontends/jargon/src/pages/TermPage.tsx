@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
-import DefinitionCard from '../components/DefinitionCard'
+import { DefinitionCard } from '../components/term'
 import DefinitionForm from '../components/DefinitionForm'
 import { Alert, Loading } from '../components/ui'
 
@@ -57,7 +57,7 @@ export default function TermPage() {
       {error && <Alert variant="error">{error}</Alert>}
       <ol className="definitions">
         {term.definitions.map((d) => (
-          <DefinitionCard key={d.id} d={d} toggle={toggle} />
+          <DefinitionCard key={d.id} definition={d} onToggleVote={() => toggle(d.id, d.votedByMe)} />
         ))}
       </ol>
       {term.related.length > 0 && (

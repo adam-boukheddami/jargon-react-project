@@ -1,0 +1,6 @@
+@use '../../../styles/tokens' as *;
+
+.example {
+  font-style: italic;
+  color: $text-muted;
+}
