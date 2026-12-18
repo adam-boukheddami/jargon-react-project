@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import Button from '../Button/Button'
 import Alert from './Alert'
 
 const meta = {
@@ -21,3 +22,7 @@ export const Info: Story = { args: { variant: 'info', children: 'Votre propositi
 export const Warning: Story = { args: { variant: 'warning', children: 'Le serveur répond lentement.' } }
 
 export const FieldErrors: Story = { args: { variant: 'error', children: 'term : ne doit pas être vide · definition : ne doit pas être vide' } }
+
+export const WithAction: Story = {
+  args: { variant: 'warning', children: 'Le serveur répond lentement.', action: <Button size="small">Réessayer</Button> },
+}

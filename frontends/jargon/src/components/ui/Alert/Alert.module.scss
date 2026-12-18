@@ -31,3 +31,10 @@
   border-color: color.adjust($warning, $lightness: 45%);
   color: $warning;
 }
+
+.withAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
