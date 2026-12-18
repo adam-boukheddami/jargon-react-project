@@ -1,4 +1,3 @@
-
 export type Role = 'ADMIN' | 'USER'
 
 export interface UserDto {
@@ -7,11 +6,8 @@ export interface UserDto {
   displayName: string
   role: Role
   enabled: boolean
-}
-
-export interface UserSummary {
-  id: string
-  displayName: string
+  createdAt?: string
+  updatedAt?: string
 }
 
 export interface TokenResponse {
@@ -21,7 +17,6 @@ export interface TokenResponse {
   user: UserDto
 }
 
-/** Format d'erreur unique de l'API (§4.5). */
 export interface ApiError {
   timestamp: string
   status: number
@@ -47,16 +42,7 @@ export interface DemoAccount {
   note?: string
 }
 
-// ---------- outillage du bouchon ----------
-
-class Failure {
-  constructor(
-    readonly status: number,
-    readonly code: string,
-    readonly message: string,
-    readonly fields?: Record<string, string>,
-  ) {}
-}
+export type ContributionStatus = 'PENDING' | 'PUBLISHED' | 'REJECTED'
 
 export interface Suggestion { id: string; term: string; expansion: string | null }
 export interface TermSummary { id: string; term: string; expansion: string | null; teamOfOrigin: string | null; definitions: number }
@@ -65,38 +51,3 @@ export interface TermDto { id: string; term: string; expansion: string | null; t
 export interface TermRequest { term: string; expansion: string; teamOfOrigin: string; definition: string; example: string; relatedTermIds: string[] }
 export interface ContributionDto { id: string; kind: 'TERM' | 'DEFINITION'; termId: string; term: string; expansion: string | null; text: string; example: string | null; authorName: string; status: ContributionStatus; reason: string | null; createdAt: string }
 export interface MissingDto { query: string; hits: number; lastAt: string }
-
-async function call<T>(path: string, fn: () => T): Promise<T> {
-  await new Promise((resolve) => setTimeout(resolve, 200 + Math.floor(Math.random() * 300)))
-  try {
-    const result = await fetch(
-        
-    )
-    return result === undefined ? result : (JSON.parse(JSON.stringify(result)) as T)
-  } catch (e) {
-    if (e instanceof Failure) {
-      const error: ApiError = {
-        timestamp: new Date().toISOString(),
-        status: e.status,
-        code: e.code,
-        message: e.message,
-        path,
-        ...(e.fields ? { fields: e.fields } : {}),
-      }
-      throw error
-    }
-    throw e
-  }
-}
-
-function approve(id: string): Promise<ContributionDto> {
-  return call(`/api/jargon/moderation/${id}/approve`, () => decide(id, 'PUBLISHED', null))
-}
-
-/** POST /api/jargon/moderation/{id}/reject */
-function reject(id: string, reason: string): Promise<ContributionDto> {
-  return call(`/api/jargon/moderation/${id}/reject`, () => {
-    if (!reason.trim()) invalid('reason', 'ne doit pas être vide')
-    return decide(id, 'REJECTED', reason.trim())
-  })
-}
