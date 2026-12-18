@@ -568,16 +568,3 @@ dl.details {
     margin: 0;
   }
 }
-
-// ---------- Page : Fiche ----------
-
-.term-title {
-  display: flex;
-  flex-direction: column;
-
-  &__expansion {
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: $text-muted;
-  }
-}

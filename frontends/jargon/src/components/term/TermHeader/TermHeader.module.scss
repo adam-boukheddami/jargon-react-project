@@ -1,0 +1,21 @@
+@use '../../../styles/tokens' as *;
+
+.back {
+  font-size: 0.85rem;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+}
+
+.expansion {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: $text-muted;
+}
+
+.origin {
+  font-size: 0.85rem;
+  color: $text-muted;
+}

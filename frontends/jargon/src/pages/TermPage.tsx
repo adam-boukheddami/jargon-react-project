@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
-import { DefinitionForm, DefinitionList, type DefinitionFormValues } from '../components/term'
+import { DefinitionForm, DefinitionList, TermHeader, type DefinitionFormValues } from '../components/term'
 import { Alert, Loading } from '../components/ui'
 
 export default function TermPage() {
@@ -46,9 +46,7 @@ export default function TermPage() {
 
   return (
     <div className="narrow-page stack">
-      <Link to="/glossary" className="small">← Glossaire</Link>
-      <h1 className="term-title">{term.term}{term.expansion && <span className="term-title__expansion">{term.expansion}</span>}</h1>
-      {term.teamOfOrigin && <span className="small muted">Origine : {term.teamOfOrigin}</span>}
+      <TermHeader term={term.term} expansion={term.expansion} teamOfOrigin={term.teamOfOrigin} />
       {message && <Alert variant="success">{message}</Alert>}
       {error && <Alert variant="error">{error}</Alert>}
       <DefinitionList definitions={term.definitions} onToggleVote={(d) => toggle(d.id, d.votedByMe)} />

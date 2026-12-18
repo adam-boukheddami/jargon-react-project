@@ -2,3 +2,4 @@ export { default as DefinitionCard, type DefinitionCardProps } from './Definitio
 export { default as UsageExample, type UsageExampleProps } from './UsageExample/UsageExample'
 export { default as DefinitionList, type DefinitionListProps } from './DefinitionList/DefinitionList'
 export { default as DefinitionForm, type DefinitionFormProps, type DefinitionFormValues } from './DefinitionForm/DefinitionForm'
+export { default as TermHeader, type TermHeaderProps } from './TermHeader/TermHeader'
