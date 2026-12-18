@@ -51,3 +51,6 @@ export interface TermDto { id: string; term: string; expansion: string | null; t
 export interface TermRequest { term: string; expansion: string; teamOfOrigin: string; definition: string; example: string; relatedTermIds: string[] }
 export interface ContributionDto { id: string; kind: 'TERM' | 'DEFINITION'; termId: string; term: string; expansion: string | null; text: string; example: string | null; authorName: string; status: ContributionStatus; reason: string | null; createdAt: string }
 export interface MissingDto { query: string; hits: number; lastAt: string }
+
+export interface CreateUserRequest { email: string; password: string; displayName: string; role: Role }
+export interface UpdateUserRequest { email: string; displayName: string; role: Role; enabled: boolean }

@@ -30,7 +30,11 @@ export default function AppHeader({ user, onLogout }: AppHeaderProps) {
       </nav>
       <div className={styles.user}>
         <span>{user.displayName}</span>
-        {isAdmin && <Badge variant="accent">admin</Badge>}
+        {isAdmin && (
+          <NavLink to="/users" className={({ isActive }) => clsx(styles.adminLink, isActive && styles.adminActive)} aria-label="Gérer les utilisateurs" title="Gérer les utilisateurs">
+            <Badge variant="accent">admin</Badge>
+          </NavLink>
+        )}
         <Button variant="ghost" size="small" onClick={onLogout}>Déconnexion</Button>
       </div>
     </header>

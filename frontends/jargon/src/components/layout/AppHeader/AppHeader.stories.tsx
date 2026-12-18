@@ -29,3 +29,16 @@ export const Logout: Story = {
     await expect(args.onLogout).toHaveBeenCalled()
   },
 }
+
+export const AdminLinksToUsers: Story = {
+  args: Admin.args,
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('link', { name: 'Gérer les utilisateurs' })).toHaveAttribute('href', '/users')
+  },
+}
+
+export const UserHasNoUsersLink: Story = {
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).queryByRole('link', { name: 'Gérer les utilisateurs' })).toBeNull()
+  },
+}

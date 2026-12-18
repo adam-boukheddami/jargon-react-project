@@ -11,6 +11,7 @@ import ModerationPage from './pages/ModerationPage'
 import ProposePage from './pages/ProposePage'
 import SearchPage from './pages/SearchPage'
 import TermPage from './pages/TermPage'
+import UsersPage from './pages/UsersPage'
 
 function Layout({ children }: { children: ReactNode }) {
   const { user, restoring, logout } = useAuth()
@@ -39,6 +40,7 @@ function AppRoutes() {
       <Route path="/mine" element={<RequireAuth><MinePage /></RequireAuth>} />
       <Route path="/moderation" element={<RequireAuth><ModerationPage /></RequireAuth>} />
       <Route path="/missing" element={<RequireAuth admin><MissingPage /></RequireAuth>} />
+      <Route path="/users" element={<RequireAuth admin><UsersPage /></RequireAuth>} />
       <Route path="*" element={<Navigate to={user ? '/' : '/login'} replace />} />
     </Routes>
   )
