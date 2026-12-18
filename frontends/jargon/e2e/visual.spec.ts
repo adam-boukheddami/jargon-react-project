@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { goTo, loginAs } from './helpers'
+import { goTo, loginAs, publishTerms } from './helpers'
 
 test.use({ locale: 'fr-FR', timezoneId: 'Europe/Paris' })
 
@@ -43,6 +43,18 @@ test('glossaire', async ({ page }) => {
   await page.getByRole('button', { name: 'Z', exact: true }).click()
   await expect(page.getByText('Aucun terme.')).toBeVisible()
   await snap(page, 'glossary-empty')
+})
+
+test('glossaire paginé', async ({ page }) => {
+  test.setTimeout(90_000)
+  await publishTerms(page, Array.from({ length: 12 }, (_, i) => `ZZ${String(i + 1).padStart(2, '0')}`))
+  await goTo(page, 'Glossaire A–Z')
+  await expect(page.getByText('Page 1 / 2')).toBeVisible()
+  await snap(page, 'glossary-page-1')
+  await page.getByRole('button', { name: 'Suivant' }).click()
+  await expect(page.getByText('Page 2 / 2')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'ZZ12' })).toBeVisible()
+  await snap(page, 'glossary-page-2')
 })
 
 test('fiche terme', async ({ page }) => {

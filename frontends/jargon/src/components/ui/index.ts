@@ -9,3 +9,4 @@ export { default as TextAreaField, type TextAreaFieldProps } from './Field/TextA
 export { default as SelectField, type SelectFieldProps } from './Field/SelectField'
 export { default as Loading, type LoadingProps } from './Loading/Loading'
 export { default as Empty, type EmptyProps } from './Empty/Empty'
+export { default as Pagination, type PaginationProps } from './Pagination/Pagination'

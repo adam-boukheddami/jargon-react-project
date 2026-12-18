@@ -324,16 +324,6 @@ progress.progress {
   }
 }
 
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-3;
-  margin-top: $space-5;
-  color: $text-muted;
-  font-size: 0.9rem;
-}
-
 .muted {
   color: $text-muted;
 }
@@ -577,13 +567,6 @@ dl.details {
   dd {
     margin: 0;
   }
-}
-
-.pagination {
-  display: flex;
-  gap: $space-2;
-  align-items: center;
-  justify-content: center;
 }
 
 // ---------- Page : Fiche ----------
