@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { goTo, loginAs, publishTerms } from './helpers'
+import { goTo, loginAs, openUsers, publishTerms } from './helpers'
 
 test.use({ locale: 'fr-FR', timezoneId: 'Europe/Paris' })
 
@@ -124,4 +124,18 @@ test('chargement', async ({ page }) => {
   await goTo(page, 'Glossaire A–Z')
   await expect(page.getByText('Chargement…')).toBeVisible()
   await snap(page, 'loading')
+})
+
+test('utilisateurs', async ({ page }) => {
+  await loginAs(page, 'admin@example.com', 'admin123')
+  await openUsers(page)
+  await expect(page.getByRole('cell', { name: 'bob@example.com' })).toBeVisible()
+  await snap(page, 'users')
+  await page.getByRole('button', { name: 'Modifier Bob Durand' }).click()
+  await expect(page.getByRole('dialog', { name: 'Modifier un utilisateur' })).toBeVisible()
+  await snap(page, 'users-edit')
+  await page.getByRole('button', { name: 'Annuler' }).click()
+  await page.getByRole('button', { name: 'Supprimer Bob Durand' }).click()
+  await expect(page.getByRole('dialog', { name: 'Supprimer l’utilisateur ?' })).toBeVisible()
+  await snap(page, 'users-delete')
 })

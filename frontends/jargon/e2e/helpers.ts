@@ -44,3 +44,7 @@ export async function publishTerms(page: Page, names: string[]) {
 export async function loginAsDemo(page: Page, email: string) {
   await loginAs(page, email, demoPassword(email))
 }
+
+export async function openUsers(page: Page) {
+  await page.getByRole('link', { name: 'Gérer les utilisateurs' }).click()
+}
