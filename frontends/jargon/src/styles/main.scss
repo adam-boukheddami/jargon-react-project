@@ -456,28 +456,6 @@ dl.details {
 
 // ---------- Page : Glossaire ----------
 
-.letters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-1;
-}
-
-.letter {
-  min-width: 2.2rem;
-  padding: $space-1;
-  border: 1px solid $border;
-  border-radius: $radius-small;
-  background: $surface;
-  cursor: pointer;
-  font-weight: 700;
-
-  &--active {
-    background: $accent;
-    border-color: $accent;
-    color: #fff;
-  }
-}
-
 .glossary {
   margin: 0;
 

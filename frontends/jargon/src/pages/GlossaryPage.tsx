@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type Page, type TermSummary } from '../mocks/api'
+import { LetterFilter } from '../components/glossary'
 import { Alert, Badge, Empty, Loading, Pagination } from '../components/ui'
-
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 export default function GlossaryPage() {
   const [letter, setLetter] = useState('')
@@ -26,10 +25,7 @@ export default function GlossaryPage() {
         <h1>Glossaire</h1>
         <input type="search" placeholder="Filtrer…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0) }} aria-label="Filtrer le glossaire" />
       </div>
-      <nav className="letters" aria-label="Première lettre">
-        <button className={`letter${letter === '' ? ' letter--active' : ''}`} aria-pressed={letter === ''} onClick={() => { setLetter(''); setPage(0) }}>Tous</button>
-        {LETTERS.map((l) => <button key={l} className={`letter${letter === l ? ' letter--active' : ''}`} aria-pressed={letter === l} onClick={() => { setLetter(l); setPage(0) }}>{l}</button>)}
-      </nav>
+      <LetterFilter value={letter} onChange={(l) => { setLetter(l); setPage(0) }} />
       {error && <Alert variant="error">{error}</Alert>}
       {!data ? <Loading /> : data.content.length === 0 ? <Empty>Aucun terme.</Empty> : (
         <dl className="glossary">
