@@ -213,45 +213,6 @@ ul {
 
 // ---------- Éléments communs ----------
 
-.table-wrap {
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  background: $surface;
-
-  th,
-  td {
-    text-align: left;
-    padding: $space-3;
-    border-bottom: 1px solid $border;
-    vertical-align: middle;
-  }
-
-  th {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: $text-muted;
-    font-weight: 600;
-  }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  &--compact {
-    font-size: 0.85rem;
-
-    th,
-    td {
-      padding: $space-2;
-    }
-  }
-}
-
 // barre de progression native : la largeur vient des attributs value / max (pas de style inline)
 progress.progress {
   appearance: none;
@@ -377,7 +338,7 @@ dl.details {
       margin-bottom: $space-2;
     }
 
-    .table {
+    table {
       margin-bottom: $space-2;
     }
   }
@@ -401,12 +362,6 @@ dl.details {
   }
 }
 
-
-.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
 
 .kpis {
   display: grid;

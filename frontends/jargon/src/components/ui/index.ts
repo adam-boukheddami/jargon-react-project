@@ -10,3 +10,4 @@ export { default as SelectField, type SelectFieldProps } from './Field/SelectFie
 export { default as Loading, type LoadingProps } from './Loading/Loading'
 export { default as Empty, type EmptyProps } from './Empty/Empty'
 export { default as Pagination, type PaginationProps } from './Pagination/Pagination'
+export { default as Table, type TableProps, type TableColumn } from './Table/Table'

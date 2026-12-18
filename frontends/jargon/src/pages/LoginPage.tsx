@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
-import { mockApi, type ApiError } from '../mocks/api'
-import { Alert, Badge, Button, Card, TextField } from '../components/ui'
+import { mockApi, type ApiError, type DemoAccount } from '../mocks/api'
+import { Alert, Badge, Button, Card, Table, TextField, type TableColumn } from '../components/ui'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -12,6 +12,35 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const accounts = mockApi.demoAccounts()
+  const accountColumns: TableColumn<DemoAccount>[] = [
+    {
+      header: 'Nom',
+      cell: (a) => (
+        <>
+          {a.displayName}
+          {a.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
+          {a.note && <div className="muted small">{a.note}</div>}
+        </>
+      ),
+    },
+    { header: 'Email', cell: (a) => a.email },
+    { header: 'Mot de passe', cell: (a) => <code>{a.password}</code> },
+    {
+      header: '',
+      cell: (a) => (
+        <Button
+          variant="ghost"
+          size="small"
+          onClick={() => {
+            setEmail(a.email)
+            setPassword(a.password)
+          }}
+        >
+          Utiliser
+        </Button>
+      ),
+    },
+  ]
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault()
@@ -49,43 +78,7 @@ export default function LoginPage() {
 
           <div className="login__demo">
             <h2>Comptes de démonstration</h2>
-            <table className="table table--compact">
-              <thead>
-                <tr>
-                  <th>Nom</th>
-                  <th>Email</th>
-                  <th>Mot de passe</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {accounts.map((a) => (
-                  <tr key={a.email}>
-                    <td>
-                      {a.displayName}
-                      {a.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
-                      {a.note && <div className="muted small">{a.note}</div>}
-                    </td>
-                    <td>{a.email}</td>
-                    <td>
-                      <code>{a.password}</code>
-                    </td>
-                    <td>
-                      <Button
-                        variant="ghost"
-                        size="small"
-                        onClick={() => {
-                          setEmail(a.email)
-                          setPassword(a.password)
-                        }}
-                      >
-                        Utiliser
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <Table compact columns={accountColumns} rows={accounts} rowKey={(a) => a.email} />
             <p className="muted small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</p>
           </div>
         </Card>

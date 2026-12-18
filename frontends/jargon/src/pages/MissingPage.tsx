@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type MissingDto } from '../mocks/api'
-import { Alert, Empty, LinkButton, Loading } from '../components/ui'
+import { Alert, Empty, LinkButton, Loading, Table, type TableColumn } from '../components/ui'
+
+const columns: TableColumn<MissingDto>[] = [
+  { header: 'Recherche', cell: (m) => <strong>{m.query}</strong> },
+  { header: 'Nombre', cell: (m) => m.hits, numeric: true },
+  { header: 'Dernière', cell: (m) => new Date(m.lastAt).toLocaleDateString('fr-FR') },
+  { header: '', cell: (m) => <LinkButton size="small" to={`/propose?term=${encodeURIComponent(m.query)}`}>Proposer</LinkButton> },
+]
 
 export default function MissingPage() {
   const [list, setList] = useState<MissingDto[] | null>(null)
@@ -16,21 +23,7 @@ export default function MissingPage() {
     <div className="narrow-page stack">
       <h1>Recherches sans résultat</h1>
       <p className="muted">Comptage anonyme : les termes que les salariés cherchent et que le glossaire ne connaît pas.</p>
-      {list.length === 0 ? <Empty>Aucune.</Empty> : (
-        <table className="table">
-          <thead><tr><th>Recherche</th><th className="num">Nombre</th><th>Dernière</th><th /></tr></thead>
-          <tbody>
-            {list.map((m) => (
-              <tr key={m.query}>
-                <td><strong>{m.query}</strong></td>
-                <td className="num">{m.hits}</td>
-                <td>{new Date(m.lastAt).toLocaleDateString('fr-FR')}</td>
-                <td><LinkButton size="small" to={`/propose?term=${encodeURIComponent(m.query)}`}>Proposer</LinkButton></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      {list.length === 0 ? <Empty>Aucune.</Empty> : <Table columns={columns} rows={list} rowKey={(m) => m.query} />}
     </div>
   )
 }
