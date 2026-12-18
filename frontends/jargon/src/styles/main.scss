@@ -266,15 +266,6 @@ ul {
   }
 }
 
-.empty {
-  text-align: center;
-  padding: $space-6 $space-4;
-  color: $text-muted;
-  background: $surface;
-  border: 1px dashed $border;
-  border-radius: $radius;
-}
-
 // barre de progression native : la largeur vient des attributs value / max (pas de style inline)
 progress.progress {
   appearance: none;

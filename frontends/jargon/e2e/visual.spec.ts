@@ -71,6 +71,13 @@ test('mes contributions', async ({ page }) => {
   await snap(page, 'mine')
 })
 
+test('mes contributions vides', async ({ page }) => {
+  await loginAs(page, 'admin@example.com', 'admin123')
+  await goTo(page, 'Mes contributions')
+  await expect(page.getByText('Aucune contribution.')).toBeVisible()
+  await snap(page, 'mine-empty')
+})
+
 test('modération', async ({ page }) => {
   await loginAs(page, 'mod@example.com', 'mod123')
   await goTo(page, 'Modération')

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type MissingDto } from '../mocks/api'
-import { Alert, LinkButton, Loading } from '../components/ui'
+import { Alert, Empty, LinkButton, Loading } from '../components/ui'
 
 export default function MissingPage() {
   const [list, setList] = useState<MissingDto[] | null>(null)
@@ -16,7 +16,7 @@ export default function MissingPage() {
     <div className="narrow-page stack">
       <h1>Recherches sans résultat</h1>
       <p className="muted">Comptage anonyme : les termes que les salariés cherchent et que le glossaire ne connaît pas.</p>
-      {list.length === 0 ? <div className="empty">Aucune.</div> : (
+      {list.length === 0 ? <Empty>Aucune.</Empty> : (
         <table className="table">
           <thead><tr><th>Recherche</th><th className="num">Nombre</th><th>Dernière</th><th /></tr></thead>
           <tbody>

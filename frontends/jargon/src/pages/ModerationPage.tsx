@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
 import ModerationCard from '../components/ModerationCard'
-import { Alert, Loading } from '../components/ui'
+import { Alert, Empty, Loading } from '../components/ui'
 
 export default function ModerationPage() {
   const [allowed, setAllowed] = useState<boolean | null>(null)
@@ -43,7 +43,7 @@ export default function ModerationPage() {
       <h1>Modération</h1>
       {message && <Alert variant="success">{message}</Alert>}
       {error && <Alert variant="error">{error}</Alert>}
-      {list.length === 0 && <div className="empty">Rien à modérer.</div>}
+      {list.length === 0 && <Empty>Rien à modérer.</Empty>}
       {list.map((c) => (
         <ModerationCard
           key={c.id}

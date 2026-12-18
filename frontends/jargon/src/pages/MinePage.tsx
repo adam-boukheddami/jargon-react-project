@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type ContributionDto, type ContributionStatus } from '../mocks/api'
-import { Alert, Badge, Card, Loading, type BadgeVariant } from '../components/ui'
+import { Alert, Badge, Card, Empty, Loading, type BadgeVariant } from '../components/ui'
 
 export const STATUS: Record<ContributionStatus, [string, BadgeVariant]> = { PENDING: ['En modération', 'warning'], PUBLISHED: ['Publiée', 'success'], REJECTED: ['Refusée', 'danger'] }
 
@@ -18,7 +18,7 @@ export default function MinePage() {
   return (
     <div className="narrow-page stack">
       <h1>Mes contributions</h1>
-      {list.length === 0 && <div className="empty">Aucune contribution. <Link to="/propose">Proposer un terme</Link></div>}
+      {list.length === 0 && <Empty>Aucune contribution. <Link to="/propose">Proposer un terme</Link></Empty>}
       {list.map((c) => (
         <Card key={c.id} as="article" gap="small">
           <div className="row row--between">
