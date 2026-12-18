@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import { useAuth } from '../App'
+import { Navigate, useLocation } from 'react-router'
+import { useAuth } from '../auth'
 import { api, errorMessage, usingMock } from '../api'
 import { DemoAccounts, LoginForm, type LoginFormValues } from '../components/auth'
 import { AuthLayout } from '../components/layout'
+import { Alert } from '../components/ui'
 
 export default function LoginPage() {
-  const { login } = useAuth()
-  const navigate = useNavigate()
+  const { user, notice, login } = useAuth()
+  const location = useLocation()
   const [prefill, setPrefill] = useState<LoginFormValues>({ email: '', password: '' })
   const [formKey, setFormKey] = useState(0)
   const [error, setError] = useState<string | null>(null)
@@ -18,14 +19,19 @@ export default function LoginPage() {
     try {
       const res = await api.login(email, password)
       login(res.user)
-      navigate('/', { replace: true })
     } catch (e) {
       setError(errorMessage(e))
     }
   }
 
+  if (user) {
+    const from = (location.state as { from?: string } | null)?.from ?? '/'
+    return <Navigate to={from} replace />
+  }
+
   return (
     <AuthLayout title="Jargon" subtitle="Le glossaire collectif des acronymes">
+      {notice && <Alert variant="warning">{notice}</Alert>}
       <LoginForm key={formKey} initialValues={prefill} error={error} onSubmit={signIn} />
 
       <DemoAccounts
