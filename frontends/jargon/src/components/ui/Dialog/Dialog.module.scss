@@ -1,0 +1,25 @@
+@use '../../../styles/tokens' as *;
+
+.dialog {
+  width: min(480px, calc(100% - #{$space-6}));
+  padding: $space-5;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+  color: $text;
+  box-shadow: $shadow;
+
+  &::backdrop {
+    background: rgba(23, 32, 51, 0.45);
+  }
+}
+
+.title {
+  margin-bottom: $space-4;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}

@@ -16,3 +16,6 @@ export { default as Text, type TextProps, type TextTone, type TextSize } from '.
 export { default as Page, type PageProps } from './Page/Page'
 export { default as PageHeader, type PageHeaderProps } from './PageHeader/PageHeader'
 export { default as Row, type RowProps } from './Row/Row'
+export { default as CheckboxField, type CheckboxFieldProps } from './CheckboxField/CheckboxField'
+export { default as Dialog, type DialogProps } from './Dialog/Dialog'
+export { default as ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog/ConfirmDialog'
