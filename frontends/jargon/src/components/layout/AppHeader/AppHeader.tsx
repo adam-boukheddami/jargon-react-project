@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { NavLink } from 'react-router'
-import type { UserDto } from '../../../mocks/api'
+import type { UserDto } from '../../../api/types'
 import { Badge, Button } from '../../ui'
 import styles from './AppHeader.module.scss'
 

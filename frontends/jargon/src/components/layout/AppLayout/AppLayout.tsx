@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { UserDto } from '../../../mocks/api'
+import type { UserDto } from '../../../api/types'
 import AppHeader from '../AppHeader/AppHeader'
 import styles from './AppLayout.module.scss'
 

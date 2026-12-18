@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import type { TermSummary } from '../../../mocks/api'
+import type { TermSummary } from '../../../api/types'
 import TermForm from './TermForm'
 
 const relatedOptions: TermSummary[] = [

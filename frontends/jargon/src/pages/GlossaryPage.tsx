@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { mockApi, type ApiError, type Page as PageResult, type TermSummary } from '../mocks/api'
+import { api, errorMessage, type Page as PageResult, type TermSummary } from '../api'
 import { GlossaryList, LetterFilter } from '../components/glossary'
 import { Alert, Loading, Page, PageHeader, Pagination } from '../components/ui'
 
@@ -12,9 +12,9 @@ export default function GlossaryPage() {
 
   useEffect(() => {
     let stale = false
-    mockApi.listTerms(search, letter, page, 20)
+    api.listTerms(search, letter, page, 20)
       .then((d) => { if (!stale) setData(d) })
-      .catch((e: ApiError) => { if (!stale) setError(e.message) })
+      .catch((e) => { if (!stale) setError(errorMessage(e)) })
     return () => { stale = true }
   }, [search, letter, page])
 

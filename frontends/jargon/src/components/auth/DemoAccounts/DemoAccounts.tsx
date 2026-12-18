@@ -1,13 +1,14 @@
-import type { DemoAccount } from '../../../mocks/api'
+import type { DemoAccount } from '../../../api/types'
 import { Badge, Button, Table, Text, type TableColumn } from '../../ui'
 import styles from './DemoAccounts.module.scss'
 
 export interface DemoAccountsProps {
   accounts: DemoAccount[]
+  footnote: string
   onUse: (account: DemoAccount) => void
 }
 
-export default function DemoAccounts({ accounts, onUse }: DemoAccountsProps) {
+export default function DemoAccounts({ accounts, footnote, onUse }: DemoAccountsProps) {
   const columns: TableColumn<DemoAccount>[] = [
     {
       header: 'Nom',
@@ -28,7 +29,7 @@ export default function DemoAccounts({ accounts, onUse }: DemoAccountsProps) {
     <div className={styles.demo}>
       <h2>Comptes de démonstration</h2>
       <Table compact columns={columns} rows={accounts} rowKey={(a) => a.email} />
-      <Text tone="muted" size="small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</Text>
+      <Text tone="muted" size="small">{footnote}</Text>
     </div>
   )
 }

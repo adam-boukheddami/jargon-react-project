@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { mockApi, type Suggestion } from '../mocks/api'
+import { api, type Suggestion } from '../api'
 
 const DEBOUNCE_MS = 250
 
@@ -14,7 +14,7 @@ export function useSuggestions(query: string): Suggestion[] | null {
     }
     let stale = false
     const timer = setTimeout(() => {
-      mockApi.suggest(query).then((list) => { if (!stale) setItems(list) }).catch(() => undefined)
+      api.suggest(query).then((list) => { if (!stale) setItems(list) }).catch(() => undefined)
     }, DEBOUNCE_MS)
     return () => {
       stale = true

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import type { DemoAccount } from '../../../mocks/api'
+import type { DemoAccount } from '../../../api/types'
 import DemoAccounts from './DemoAccounts'
 
 const accounts: DemoAccount[] = [
@@ -12,7 +12,7 @@ const accounts: DemoAccount[] = [
 const meta = {
   title: 'Auth/DemoAccounts',
   component: DemoAccounts,
-  args: { accounts, onUse: fn() },
+  args: { accounts, footnote: 'Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.', onUse: fn() },
 } satisfies Meta<typeof DemoAccounts>
 
 export default meta
@@ -21,6 +21,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const SingleAccount: Story = { args: { accounts: accounts.slice(2) } }
+
+export const SeededBackend: Story = { args: { footnote: 'Comptes créés par le script de démonstration (npm run seed).' } }
 
 export const UseAccount: Story = {
   play: async ({ args, canvasElement }) => {

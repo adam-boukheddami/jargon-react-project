@@ -1,4 +1,4 @@
-import type { ContributionStatus } from '../../../mocks/api'
+import type { ContributionStatus } from '../../../api/types'
 import { Badge, type BadgeVariant } from '../../ui'
 
 const STATUS: Record<ContributionStatus, { label: string; variant: BadgeVariant }> = {

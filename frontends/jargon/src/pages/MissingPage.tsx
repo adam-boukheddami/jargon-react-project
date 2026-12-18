@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { mockApi, type ApiError, type MissingDto } from '../mocks/api'
+import { api, errorMessage, type MissingDto } from '../api'
 import { Alert, Empty, LinkButton, Loading, Page, Table, Text, type TableColumn } from '../components/ui'
 
 const columns: TableColumn<MissingDto>[] = [
@@ -14,7 +14,7 @@ export default function MissingPage() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    mockApi.missingSearches().then(setList).catch((e: ApiError) => setError(e.message))
+    api.missingSearches().then(setList).catch((e) => setError(errorMessage(e)))
   }, [])
 
   if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />

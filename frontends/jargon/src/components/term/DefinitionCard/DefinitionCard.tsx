@@ -1,4 +1,4 @@
-import type { DefinitionDto } from '../../../mocks/api'
+import type { DefinitionDto } from '../../../api/types'
 import { Button, Card, Row, Text } from '../../ui'
 import UsageExample from '../UsageExample/UsageExample'
 

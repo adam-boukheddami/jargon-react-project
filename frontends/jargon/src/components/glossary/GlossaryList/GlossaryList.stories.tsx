@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MemoryRouter } from 'react-router'
-import type { TermSummary } from '../../../mocks/api'
+import type { TermSummary } from '../../../api/types'
 import GlossaryList from './GlossaryList'
 
 const terms: TermSummary[] = [

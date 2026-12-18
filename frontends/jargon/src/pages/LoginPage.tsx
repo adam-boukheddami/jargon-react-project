@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
-import { mockApi, type ApiError } from '../mocks/api'
+import { api, errorMessage, usingMock } from '../api'
 import { DemoAccounts, LoginForm, type LoginFormValues } from '../components/auth'
 import { AuthLayout } from '../components/layout'
 
@@ -11,16 +11,16 @@ export default function LoginPage() {
   const [prefill, setPrefill] = useState<LoginFormValues>({ email: '', password: '' })
   const [formKey, setFormKey] = useState(0)
   const [error, setError] = useState<string | null>(null)
-  const accounts = mockApi.demoAccounts()
+  const accounts = api.demoAccounts()
 
   async function signIn({ email, password }: LoginFormValues) {
     setError(null)
     try {
-      const res = await mockApi.login(email, password)
+      const res = await api.login(email, password)
       login(res.user)
       navigate('/', { replace: true })
     } catch (e) {
-      setError((e as ApiError).message)
+      setError(errorMessage(e))
     }
   }
 
@@ -30,6 +30,7 @@ export default function LoginPage() {
 
       <DemoAccounts
         accounts={accounts}
+        footnote={usingMock ? 'Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.' : 'Comptes créés par le script de démonstration (npm run seed).'}
         onUse={(a) => {
           setPrefill({ email: a.email, password: a.password })
           setFormKey((k) => k + 1)

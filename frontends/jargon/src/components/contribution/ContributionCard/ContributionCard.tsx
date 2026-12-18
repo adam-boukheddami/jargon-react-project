@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { ContributionDto } from '../../../mocks/api'
+import type { ContributionDto } from '../../../api/types'
 import { Card, Row, Text } from '../../ui'
 import ContributionStatusBadge from '../ContributionStatusBadge/ContributionStatusBadge'
 

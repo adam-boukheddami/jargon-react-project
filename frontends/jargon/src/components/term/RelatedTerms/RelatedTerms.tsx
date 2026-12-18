@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { Suggestion } from '../../../mocks/api'
+import type { Suggestion } from '../../../api/types'
 
 export interface RelatedTermsProps {
   related: Suggestion[]

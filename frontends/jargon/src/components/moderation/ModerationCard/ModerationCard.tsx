@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { ContributionDto } from '../../../mocks/api'
+import type { ContributionDto } from '../../../api/types'
 import { UsageExample } from '../../term'
 import { Badge, Button, Card, Row, Text } from '../../ui'
 import styles from './ModerationCard.module.scss'

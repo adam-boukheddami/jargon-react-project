@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { useId, useState, type KeyboardEvent } from 'react'
-import type { Suggestion } from '../../../mocks/api'
+import type { Suggestion } from '../../../api/types'
 import styles from './SearchCombobox.module.scss'
 
 export interface SearchComboboxProps {

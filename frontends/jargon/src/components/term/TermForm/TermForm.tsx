@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { TermRequest, TermSummary } from '../../../mocks/api'
+import type { TermRequest, TermSummary } from '../../../api/types'
 import { Alert, Button, Card, SelectField, Text, TextAreaField, TextField } from '../../ui'
 import styles from './TermForm.module.scss'
 

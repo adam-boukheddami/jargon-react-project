@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
-import type { DefinitionDto } from '../../../mocks/api'
+import type { DefinitionDto } from '../../../api/types'
 import DefinitionList from './DefinitionList'
 
 const definitions: DefinitionDto[] = [

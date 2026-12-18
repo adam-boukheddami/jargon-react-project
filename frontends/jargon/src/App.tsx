@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import { mockApi, type UserDto } from './mocks/api'
+import { api, type UserDto } from './api'
 import { AppLayout } from './components/layout'
 import GlossaryPage from './pages/GlossaryPage'
 import LoginPage from './pages/LoginPage'
@@ -56,7 +56,7 @@ export default function App() {
     user,
     login: setUser,
     logout: () => {
-      mockApi.logout()
+      api.logout()
       setUser(null)
     },
   }

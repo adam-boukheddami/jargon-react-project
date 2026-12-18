@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
+import { api, errorMessage, type ContributionDto } from '../api'
 import { ModerationCard } from '../components/moderation'
 import { Alert, Empty, Loading, Page } from '../components/ui'
 
@@ -12,12 +12,12 @@ export default function ModerationPage() {
 
   useEffect(() => {
     let stale = false
-    mockApi.myRoles().then((r) => {
+    api.myRoles().then((r) => {
       if (stale) return
       setAllowed(r.includes('MODERATOR'))
-      if (r.includes('MODERATOR')) mockApi.moderation()
+      if (r.includes('MODERATOR')) api.moderation()
         .then((l) => { if (!stale) setList(l) })
-        .catch((e: ApiError) => { if (!stale) setError(e.message) })
+        .catch((e) => { if (!stale) setError(errorMessage(e)) })
     }).catch(() => { if (!stale) setAllowed(false) })
     return () => { stale = true }
   }, [reload])
@@ -30,8 +30,7 @@ export default function ModerationPage() {
       setMessage(`« ${c.term} » : ${c.status === 'PUBLISHED' ? 'publié' : 'refusé'}.`)
       setReload((n) => n + 1)
     } catch (e) {
-      const err = e as ApiError
-      setError(err.fields ? Object.values(err.fields).join(' · ') : err.message)
+      setError(errorMessage(e))
     }
   }
 
@@ -48,8 +47,8 @@ export default function ModerationPage() {
         <ModerationCard
           key={c.id}
           contribution={c}
-          onApprove={() => run(() => mockApi.approve(c.id))}
-          onReject={(reason) => run(() => mockApi.reject(c.id, reason))}
+          onApprove={() => run(() => api.approve(c.id))}
+          onReject={(reason) => run(() => api.reject(c.id, reason))}
         />
       ))}
     </Page>

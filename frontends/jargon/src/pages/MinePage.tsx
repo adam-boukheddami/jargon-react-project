@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
+import { api, errorMessage, type ContributionDto } from '../api'
 import { ContributionCard } from '../components/contribution'
 import { Alert, Empty, Loading, Page } from '../components/ui'
 
@@ -9,7 +9,7 @@ export default function MinePage() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    mockApi.myContributions().then(setList).catch((e: ApiError) => setError(e.message))
+    api.myContributions().then(setList).catch((e) => setError(errorMessage(e)))
   }, [])
 
   if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
-import { mockApi, type ApiError, type TermDto } from '../mocks/api'
+import { api, errorMessage, type TermDto } from '../api'
 import { DefinitionForm, DefinitionList, RelatedTerms, TermHeader, type DefinitionFormValues } from '../components/term'
 import { Alert, Loading, Page } from '../components/ui'
 
@@ -13,31 +13,30 @@ export default function TermPage() {
 
   useEffect(() => {
     let stale = false
-    mockApi.getTerm(id)
+    api.getTerm(id)
       .then((t) => { if (!stale) setTerm(t) })
-      .catch((e: ApiError) => { if (!stale) setError(e.message) })
+      .catch((e) => { if (!stale) setError(errorMessage(e)) })
     return () => { stale = true }
   }, [id, reload])
 
   async function toggle(defId: string, voted: boolean) {
     setError(null)
     try {
-      await (voted ? mockApi.unvote(defId) : mockApi.vote(defId))
+      await (voted ? api.unvote(defId) : api.vote(defId))
       setReload((n) => n + 1)
     } catch (e) {
-      setError((e as ApiError).message)
+      setError(errorMessage(e))
     }
   }
 
   async function propose({ text, example }: DefinitionFormValues) {
     setError(null)
     try {
-      await mockApi.proposeDefinition(id, text, example)
+      await api.proposeDefinition(id, text, example)
       setMessage('Définition envoyée en modération.')
       return true
     } catch (e) {
-      const err = e as ApiError
-      setError(err.fields ? Object.values(err.fields).join(' · ') : err.message)
+      setError(errorMessage(e))
       return false
     }
   }

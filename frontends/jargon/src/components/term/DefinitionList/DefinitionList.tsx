@@ -1,4 +1,4 @@
-import type { DefinitionDto } from '../../../mocks/api'
+import type { DefinitionDto } from '../../../api/types'
 import DefinitionCard from '../DefinitionCard/DefinitionCard'
 import styles from './DefinitionList.module.scss'
 

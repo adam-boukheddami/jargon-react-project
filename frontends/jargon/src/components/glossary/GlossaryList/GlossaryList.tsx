@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { TermSummary } from '../../../mocks/api'
+import type { TermSummary } from '../../../api/types'
 import { Badge, Empty, Text } from '../../ui'
 import styles from './GlossaryList.module.scss'
 

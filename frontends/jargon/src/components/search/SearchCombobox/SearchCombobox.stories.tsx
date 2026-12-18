@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import type { Suggestion } from '../../../mocks/api'
+import type { Suggestion } from '../../../api/types'
 import SearchCombobox, { type SearchComboboxProps } from './SearchCombobox'
 
 const suggestions: Suggestion[] = [

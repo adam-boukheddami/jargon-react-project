@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MemoryRouter } from 'react-router'
-import type { ContributionDto } from '../../../mocks/api'
+import type { ContributionDto } from '../../../api/types'
 import ContributionCard from './ContributionCard'
 
 const pending: ContributionDto = {
