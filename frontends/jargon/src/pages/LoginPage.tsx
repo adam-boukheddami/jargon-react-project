@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
 import { mockApi, type ApiError } from '../mocks/api'
 import LoginField from '../components/LoginField'
-import { Button } from '../components/ui'
+import { Badge, Button } from '../components/ui'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -63,7 +63,7 @@ export default function LoginPage() {
                 <tr key={a.email}>
                   <td>
                     {a.displayName}
-                    {a.role === 'ADMIN' && <span className="badge badge--accent">admin</span>}
+                    {a.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
                     {a.note && <div className="muted small">{a.note}</div>}
                   </td>
                   <td>{a.email}</td>

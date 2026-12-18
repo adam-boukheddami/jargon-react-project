@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router'
 import { mockApi, type UserDto } from './mocks/api'
-import { Button } from './components/ui'
+import { Badge, Button } from './components/ui'
 import GlossaryPage from './pages/GlossaryPage'
 import LoginPage from './pages/LoginPage'
 import MinePage from './pages/MinePage'
@@ -59,7 +59,7 @@ function Layout({ children }: { children: ReactNode }) {
         </nav>
         <div className="app-header__user">
           <span className="app-header__name">{user.displayName}</span>
-          {user.role === 'ADMIN' && <span className="badge badge--accent">admin</span>}
+          {user.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
           <Button variant="ghost" size="small" onClick={logout}>Déconnexion</Button>
         </div>
       </header>

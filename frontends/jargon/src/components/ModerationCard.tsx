@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { type ContributionDto } from '../mocks/api'
-import { Button } from './ui'
+import { Badge, Button } from './ui'
 
 export default function ModerationCard({contribution, onApprove, onReject}
     : {contribution: ContributionDto,
@@ -13,7 +13,7 @@ export default function ModerationCard({contribution, onApprove, onReject}
         <div className="card stack stack--small">
             <div className="row row--between">
                 <span><strong>{contribution.term}</strong>{contribution.expansion && ` — ${contribution.expansion}`}</span>
-                <span className="badge">{contribution.kind === 'TERM' ? 'Nouveau terme' : 'Nouvelle définition'}</span>
+                <Badge>{contribution.kind === 'TERM' ? 'Nouveau terme' : 'Nouvelle définition'}</Badge>
             </div>
             <p>{contribution.text}</p>
             {contribution.example && <p className="example">« {contribution.example} »</p>}

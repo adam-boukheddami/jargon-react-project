@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type ContributionDto, type ContributionStatus } from '../mocks/api'
+import { Badge, type BadgeVariant } from '../components/ui'
 
-export const STATUS: Record<ContributionStatus, [string, string]> = { PENDING: ['En modération', 'badge--warning'], PUBLISHED: ['Publiée', 'badge--success'], REJECTED: ['Refusée', 'badge--danger'] }
+export const STATUS: Record<ContributionStatus, [string, BadgeVariant]> = { PENDING: ['En modération', 'warning'], PUBLISHED: ['Publiée', 'success'], REJECTED: ['Refusée', 'danger'] }
 
 export default function MinePage() {
   const [list, setList] = useState<ContributionDto[] | null>(null)
@@ -22,7 +23,7 @@ export default function MinePage() {
         <div key={c.id} className="card stack stack--small">
           <div className="row row--between">
             <span><strong>{c.status === 'PUBLISHED' ? <Link to={`/terms/${c.termId}`}>{c.term}</Link> : c.term}</strong> <span className="small muted">{c.kind === 'TERM' ? 'nouveau terme' : 'définition'}</span></span>
-            <span className={`badge ${STATUS[c.status][1]}`}>{STATUS[c.status][0]}</span>
+            <Badge variant={STATUS[c.status][1]}>{STATUS[c.status][0]}</Badge>
           </div>
           <span className="small">{c.text}</span>
           {c.reason && <span className="small text-danger">Motif : {c.reason}</span>}
