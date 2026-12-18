@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type ContributionDto, type ContributionStatus } from '../mocks/api'
-import { Alert, Badge, Card, type BadgeVariant } from '../components/ui'
+import { Alert, Badge, Card, Loading, type BadgeVariant } from '../components/ui'
 
 export const STATUS: Record<ContributionStatus, [string, BadgeVariant]> = { PENDING: ['En modération', 'warning'], PUBLISHED: ['Publiée', 'success'], REJECTED: ['Refusée', 'danger'] }
 
@@ -13,7 +13,7 @@ export default function MinePage() {
     mockApi.myContributions().then(setList).catch((e: ApiError) => setError(e.message))
   }, [])
 
-  if (!list) return error ? <Alert variant="error">{error}</Alert> : <div className="loading">Chargement…</div>
+  if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />
 
   return (
     <div className="narrow-page stack">

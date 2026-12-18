@@ -97,3 +97,12 @@ test('manques', async ({ page }) => {
   await expect(page.getByRole('cell', { name: 'OKR' })).toBeVisible()
   await snap(page, 'missing')
 })
+
+test('chargement', async ({ page }) => {
+  await loginAs(page, 'admin@example.com', 'admin123')
+  await page.clock.install({ time: new Date('2026-12-01T10:00:00+01:00') })
+  await page.clock.pauseAt(new Date('2026-12-01T10:00:01+01:00'))
+  await goTo(page, 'Glossaire A–Z')
+  await expect(page.getByText('Chargement…')).toBeVisible()
+  await snap(page, 'loading')
+})

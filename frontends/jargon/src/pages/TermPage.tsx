@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
 import DefinitionCard from '../components/DefinitionCard'
 import DefinitionForm from '../components/DefinitionForm'
-import { Alert } from '../components/ui'
+import { Alert, Loading } from '../components/ui'
 
 export default function TermPage() {
   const { id = '' } = useParams()
@@ -46,7 +46,7 @@ export default function TermPage() {
     }
   }
 
-  if (!term) return error ? <Alert variant="error">{error}</Alert> : <div className="loading">Chargement…</div>
+  if (!term) return error ? <Alert variant="error">{error}</Alert> : <Loading />
 
   return (
     <div className="narrow-page stack">

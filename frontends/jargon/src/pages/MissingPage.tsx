@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type MissingDto } from '../mocks/api'
-import { Alert, LinkButton } from '../components/ui'
+import { Alert, LinkButton, Loading } from '../components/ui'
 
 export default function MissingPage() {
   const [list, setList] = useState<MissingDto[] | null>(null)
@@ -10,7 +10,7 @@ export default function MissingPage() {
     mockApi.missingSearches().then(setList).catch((e: ApiError) => setError(e.message))
   }, [])
 
-  if (!list) return error ? <Alert variant="error">{error}</Alert> : <div className="loading">Chargement…</div>
+  if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />
 
   return (
     <div className="narrow-page stack">

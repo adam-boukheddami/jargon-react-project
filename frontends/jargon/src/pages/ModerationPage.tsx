@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
 import ModerationCard from '../components/ModerationCard'
-import { Alert } from '../components/ui'
+import { Alert, Loading } from '../components/ui'
 
 export default function ModerationPage() {
   const [allowed, setAllowed] = useState<boolean | null>(null)
@@ -35,7 +35,7 @@ export default function ModerationPage() {
     }
   }
 
-  if (allowed === null) return <div className="loading">Chargement…</div>
+  if (allowed === null) return <Loading />
   if (!allowed) return <Alert variant="error">Réservé aux modérateurs.</Alert>
 
   return (
