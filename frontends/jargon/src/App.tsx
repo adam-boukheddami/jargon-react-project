@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { mockApi, type UserDto } from './mocks/api'
-import { AppHeader } from './components/layout'
+import { AppLayout } from './components/layout'
 import GlossaryPage from './pages/GlossaryPage'
 import LoginPage from './pages/LoginPage'
 import MinePage from './pages/MinePage'
@@ -46,10 +46,7 @@ function Layout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
   if (!user) return <>{children}</>
   return (
-    <div className="app">
-      <AppHeader user={user} onLogout={logout} />
-      <main className="app-main">{children}</main>
-    </div>
+    <AppLayout user={user} onLogout={logout}>{children}</AppLayout>
   )
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type MissingDto } from '../mocks/api'
-import { Alert, Empty, LinkButton, Loading, Table, type TableColumn } from '../components/ui'
+import { Alert, Empty, LinkButton, Loading, Page, Table, Text, type TableColumn } from '../components/ui'
 
 const columns: TableColumn<MissingDto>[] = [
   { header: 'Recherche', cell: (m) => <strong>{m.query}</strong> },
@@ -20,10 +20,10 @@ export default function MissingPage() {
   if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />
 
   return (
-    <div className="narrow-page stack">
+    <Page narrow>
       <h1>Recherches sans résultat</h1>
-      <p className="muted">Comptage anonyme : les termes que les salariés cherchent et que le glossaire ne connaît pas.</p>
+      <Text tone="muted">Comptage anonyme : les termes que les salariés cherchent et que le glossaire ne connaît pas.</Text>
       {list.length === 0 ? <Empty>Aucune.</Empty> : <Table columns={columns} rows={list} rowKey={(m) => m.query} />}
-    </div>
+    </Page>
   )
 }

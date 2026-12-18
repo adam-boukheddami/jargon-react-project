@@ -1,0 +1,11 @@
+@use '../../../styles/tokens' as *;
+
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: $space-6 $space-5;
+
+  @include narrow {
+    padding: $space-5 $space-4;
+  }
+}

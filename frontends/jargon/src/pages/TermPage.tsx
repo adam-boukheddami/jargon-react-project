@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { mockApi, type ApiError, type TermDto } from '../mocks/api'
 import { DefinitionForm, DefinitionList, RelatedTerms, TermHeader, type DefinitionFormValues } from '../components/term'
-import { Alert, Loading } from '../components/ui'
+import { Alert, Loading, Page } from '../components/ui'
 
 export default function TermPage() {
   const { id = '' } = useParams()
@@ -45,13 +45,13 @@ export default function TermPage() {
   if (!term) return error ? <Alert variant="error">{error}</Alert> : <Loading />
 
   return (
-    <div className="narrow-page stack">
+    <Page narrow>
       <TermHeader term={term.term} expansion={term.expansion} teamOfOrigin={term.teamOfOrigin} />
       {message && <Alert variant="success">{message}</Alert>}
       {error && <Alert variant="error">{error}</Alert>}
       <DefinitionList definitions={term.definitions} onToggleVote={(d) => toggle(d.id, d.votedByMe)} />
       <RelatedTerms related={term.related} />
       <DefinitionForm onSubmit={propose} />
-    </div>
+    </Page>
   )
 }

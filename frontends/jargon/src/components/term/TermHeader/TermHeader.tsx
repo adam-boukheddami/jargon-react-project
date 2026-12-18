@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { Text } from '../../ui'
 import styles from './TermHeader.module.scss'
 
 export interface TermHeaderProps {
@@ -12,7 +13,7 @@ export default function TermHeader({ term, expansion, teamOfOrigin }: TermHeader
     <>
       <Link to="/glossary" className={styles.back}>← Glossaire</Link>
       <h1 className={styles.title}>{term}{expansion && <span className={styles.expansion}>{expansion}</span>}</h1>
-      {teamOfOrigin && <span className={styles.origin}>Origine : {teamOfOrigin}</span>}
+      {teamOfOrigin && <Text as="span" tone="muted" size="small">Origine : {teamOfOrigin}</Text>}
     </>
   )
 }

@@ -1,5 +1,5 @@
 import type { DemoAccount } from '../../../mocks/api'
-import { Badge, Button, Table, type TableColumn } from '../../ui'
+import { Badge, Button, Table, Text, type TableColumn } from '../../ui'
 import styles from './DemoAccounts.module.scss'
 
 export interface DemoAccountsProps {
@@ -15,7 +15,7 @@ export default function DemoAccounts({ accounts, onUse }: DemoAccountsProps) {
         <>
           {a.displayName}
           {a.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
-          {a.note && <div className={styles.note}>{a.note}</div>}
+          {a.note && <Text as="div" tone="muted" size="small">{a.note}</Text>}
         </>
       ),
     },
@@ -28,7 +28,7 @@ export default function DemoAccounts({ accounts, onUse }: DemoAccountsProps) {
     <div className={styles.demo}>
       <h2>Comptes de démonstration</h2>
       <Table compact columns={columns} rows={accounts} rowKey={(a) => a.email} />
-      <p className={styles.note}>Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</p>
+      <Text tone="muted" size="small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</Text>
     </div>
   )
 }

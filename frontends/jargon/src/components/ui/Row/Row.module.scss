@@ -1,14 +1,12 @@
 @use '../../../styles/tokens' as *;
 
-.footer {
+.row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: $space-3;
   flex-wrap: wrap;
 }
 
-.meta {
-  font-size: 0.85rem;
-  color: $text-muted;
+.between {
+  justify-content: space-between;
 }

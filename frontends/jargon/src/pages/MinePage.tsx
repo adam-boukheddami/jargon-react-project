@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
 import { ContributionCard } from '../components/contribution'
-import { Alert, Empty, Loading } from '../components/ui'
+import { Alert, Empty, Loading, Page } from '../components/ui'
 
 export default function MinePage() {
   const [list, setList] = useState<ContributionDto[] | null>(null)
@@ -15,10 +15,10 @@ export default function MinePage() {
   if (!list) return error ? <Alert variant="error">{error}</Alert> : <Loading />
 
   return (
-    <div className="narrow-page stack">
+    <Page narrow>
       <h1>Mes contributions</h1>
       {list.length === 0 && <Empty>Aucune contribution. <Link to="/propose">Proposer un terme</Link></Empty>}
       {list.map((c) => <ContributionCard key={c.id} contribution={c} />)}
-    </div>
+    </Page>
   )
 }

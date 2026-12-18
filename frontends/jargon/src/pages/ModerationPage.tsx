@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
 import { ModerationCard } from '../components/moderation'
-import { Alert, Empty, Loading } from '../components/ui'
+import { Alert, Empty, Loading, Page } from '../components/ui'
 
 export default function ModerationPage() {
   const [allowed, setAllowed] = useState<boolean | null>(null)
@@ -39,7 +39,7 @@ export default function ModerationPage() {
   if (!allowed) return <Alert variant="error">Réservé aux modérateurs.</Alert>
 
   return (
-    <div className="narrow-page stack">
+    <Page narrow>
       <h1>Modération</h1>
       {message && <Alert variant="success">{message}</Alert>}
       {error && <Alert variant="error">{error}</Alert>}
@@ -52,6 +52,6 @@ export default function ModerationPage() {
           onReject={(reason) => run(() => mockApi.reject(c.id, reason))}
         />
       ))}
-    </div>
+    </Page>
   )
 }

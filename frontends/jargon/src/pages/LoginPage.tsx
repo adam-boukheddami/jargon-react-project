@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
 import { mockApi, type ApiError } from '../mocks/api'
 import { DemoAccounts, LoginForm, type LoginFormValues } from '../components/auth'
-import { Card } from '../components/ui'
+import { AuthLayout } from '../components/layout'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -25,23 +25,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="login">
-      <div className="login__card">
-        <Card gap="normal">
-          <h1 className="login__title">Jargon</h1>
-          <p className="muted">Le glossaire collectif des acronymes</p>
+    <AuthLayout title="Jargon" subtitle="Le glossaire collectif des acronymes">
+      <LoginForm key={formKey} initialValues={prefill} error={error} onSubmit={signIn} />
 
-          <LoginForm key={formKey} initialValues={prefill} error={error} onSubmit={signIn} />
-
-          <DemoAccounts
-            accounts={accounts}
-            onUse={(a) => {
-              setPrefill({ email: a.email, password: a.password })
-              setFormKey((k) => k + 1)
-            }}
-          />
-        </Card>
-      </div>
-    </div>
+      <DemoAccounts
+        accounts={accounts}
+        onUse={(a) => {
+          setPrefill({ email: a.email, password: a.password })
+          setFormKey((k) => k + 1)
+        }}
+      />
+    </AuthLayout>
   )
 }

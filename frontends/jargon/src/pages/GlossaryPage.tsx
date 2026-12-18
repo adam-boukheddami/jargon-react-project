@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { mockApi, type ApiError, type Page, type TermSummary } from '../mocks/api'
+import { mockApi, type ApiError, type Page as PageResult, type TermSummary } from '../mocks/api'
 import { GlossaryList, LetterFilter } from '../components/glossary'
-import { Alert, Loading, Pagination } from '../components/ui'
+import { Alert, Loading, Page, PageHeader, Pagination } from '../components/ui'
 
 export default function GlossaryPage() {
   const [letter, setLetter] = useState('')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(0)
-  const [data, setData] = useState<Page<TermSummary> | null>(null)
+  const [data, setData] = useState<PageResult<TermSummary> | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -19,15 +19,15 @@ export default function GlossaryPage() {
   }, [search, letter, page])
 
   return (
-    <div className="stack">
-      <div className="page-header">
-        <h1>Glossaire</h1>
-        <input type="search" placeholder="Filtrer…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0) }} aria-label="Filtrer le glossaire" />
-      </div>
+    <Page>
+      <PageHeader
+        title="Glossaire"
+        actions={<input type="search" placeholder="Filtrer…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0) }} aria-label="Filtrer le glossaire" />}
+      />
       <LetterFilter value={letter} onChange={(l) => { setLetter(l); setPage(0) }} />
       {error && <Alert variant="error">{error}</Alert>}
       {data ? <GlossaryList terms={data.content} /> : <Loading />}
       {data && <Pagination page={page} totalPages={data.totalPages} onPageChange={setPage} />}
-    </div>
+    </Page>
   )
 }

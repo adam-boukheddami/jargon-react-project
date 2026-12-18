@@ -1,7 +1,6 @@
 import type { DefinitionDto } from '../../../mocks/api'
-import { Button, Card } from '../../ui'
+import { Button, Card, Row, Text } from '../../ui'
 import UsageExample from '../UsageExample/UsageExample'
-import styles from './DefinitionCard.module.scss'
 
 export interface DefinitionCardProps {
   definition: DefinitionDto
@@ -14,12 +13,12 @@ export default function DefinitionCard({ definition, onToggleVote }: DefinitionC
     <Card as="li" gap="small">
       <p>{text}</p>
       {example && <UsageExample>{example}</UsageExample>}
-      <div className={styles.footer}>
-        <span className={styles.meta}>par {authorName}</span>
+      <Row justify="between">
+        <Text as="span" tone="muted" size="small">par {authorName}</Text>
         {mine
-          ? <span className={styles.meta}>👍 {helpful}</span>
+          ? <Text as="span" tone="muted" size="small">👍 {helpful}</Text>
           : <Button variant={votedByMe ? 'primary' : 'default'} size="small" aria-pressed={votedByMe} onClick={onToggleVote}>👍 Utile ({helpful})</Button>}
-      </div>
+      </Row>
     </Card>
   )
 }

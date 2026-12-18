@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import type { TermSummary } from '../../../mocks/api'
-import { Badge, Empty } from '../../ui'
+import { Badge, Empty, Text } from '../../ui'
 import styles from './GlossaryList.module.scss'
 
 export interface GlossaryListProps {
@@ -14,7 +14,7 @@ export default function GlossaryList({ terms }: GlossaryListProps) {
       {terms.map((t) => (
         <div key={t.id} className={styles.item}>
           <dt><Link to={`/terms/${t.id}`}>{t.term}</Link>{t.teamOfOrigin && <Badge>{t.teamOfOrigin}</Badge>}</dt>
-          <dd>{t.expansion ?? <span className={styles.missing}>—</span>} <span className={styles.count}>· {t.definitions} définition{t.definitions > 1 ? 's' : ''}</span></dd>
+          <dd>{t.expansion ?? <Text as="span" tone="muted">—</Text>} <Text as="span" tone="muted" size="small">· {t.definitions} définition{t.definitions > 1 ? 's' : ''}</Text></dd>
         </div>
       ))}
     </dl>

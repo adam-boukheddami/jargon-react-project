@@ -1,0 +1,17 @@
+@use '../../../styles/tokens' as *;
+
+.muted {
+  color: $text-muted;
+}
+
+.danger {
+  color: $danger;
+}
+
+.success {
+  color: $success;
+}
+
+.small {
+  font-size: 0.85rem;
+}

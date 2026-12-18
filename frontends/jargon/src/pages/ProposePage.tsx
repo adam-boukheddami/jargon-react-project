@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { mockApi, type ApiError, type TermRequest, type TermSummary } from '../mocks/api'
 import { TermForm } from '../components/term'
+import { Page } from '../components/ui'
 
 export default function ProposePage() {
   const navigate = useNavigate()
@@ -25,8 +26,8 @@ export default function ProposePage() {
   }
 
   return (
-    <div className="narrow-page">
+    <Page narrow>
       <TermForm initialTerm={params.get('term') ?? ''} relatedOptions={all} error={error} onSubmit={propose} />
-    </div>
+    </Page>
   )
 }

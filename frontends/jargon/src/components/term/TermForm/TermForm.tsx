@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { TermRequest, TermSummary } from '../../../mocks/api'
-import { Alert, Button, Card, SelectField, TextAreaField, TextField } from '../../ui'
+import { Alert, Button, Card, SelectField, Text, TextAreaField, TextField } from '../../ui'
 import styles from './TermForm.module.scss'
 
 export interface TermFormProps {
@@ -32,7 +32,7 @@ export default function TermForm({ initialTerm = '', relatedOptions, error, onSu
       <SelectField label="Termes liés" multiple value={form.relatedTermIds} onChange={(e) => setForm({ ...form, relatedTermIds: [...e.target.selectedOptions].map((o) => o.value) })} size={5}>
         {relatedOptions.map((t) => <option key={t.id} value={t.id}>{t.term}</option>)}
       </SelectField>
-      <p className={styles.hint}>Votre proposition sera publiée après validation par un modérateur.</p>
+      <Text tone="muted" size="small">Votre proposition sera publiée après validation par un modérateur.</Text>
       <Button variant="primary" type="submit">Proposer</Button>
     </Card>
   )
