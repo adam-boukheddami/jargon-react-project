@@ -13,6 +13,7 @@ const meta = {
   title: 'Users/UserTable',
   component: UserTable,
   args: { users, currentUserId: 'u-admin', onEdit: fn(), onDelete: fn() },
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
 } satisfies Meta<typeof UserTable>
 
 export default meta

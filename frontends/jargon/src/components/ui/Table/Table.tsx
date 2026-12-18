@@ -6,6 +6,7 @@ export interface TableColumn<T> {
   header: ReactNode
   cell: (row: T) => ReactNode
   numeric?: boolean
+  hideHeader?: boolean
 }
 
 export interface TableProps<T> {
@@ -20,7 +21,7 @@ export default function Table<T>({ columns, rows, rowKey, compact = false }: Tab
     <table className={clsx(styles.table, compact && styles.compact)}>
       <thead>
         <tr>
-          {columns.map((c, i) => <th key={i} className={clsx(c.numeric && styles.numeric)}>{c.header}</th>)}
+          {columns.map((c, i) => <th key={i} className={clsx(c.numeric && styles.numeric)}>{c.hideHeader ? <span className={styles.visuallyHidden}>{c.header}</span> : c.header}</th>)}
         </tr>
       </thead>
       <tbody>

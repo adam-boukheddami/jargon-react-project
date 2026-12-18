@@ -36,3 +36,7 @@ export const Compact: Story = { args: { compact: true } }
 export const SingleRow: Story = { args: { rows: rows.slice(0, 1) } }
 
 export const NoRows: Story = { args: { rows: [] } }
+
+export const HiddenHeader: Story = {
+  args: { columns: [...columns, { header: 'Action', hideHeader: true, cell: (r) => <button type="button">Voir {r.query}</button> }] },
+}

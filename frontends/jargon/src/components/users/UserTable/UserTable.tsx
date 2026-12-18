@@ -1,6 +1,5 @@
 import type { UserDto } from '../../../api/types'
 import { Badge, Button, Row, Table, Text, type TableColumn } from '../../ui'
-import styles from './UserTable.module.scss'
 
 export interface UserTableProps {
   users: UserDto[]
@@ -24,7 +23,8 @@ export default function UserTable({ users, currentUserId, onEdit, onDelete }: Us
     { header: 'Rôle', cell: (u) => <Badge variant={u.role === 'ADMIN' ? 'accent' : 'neutral'}>{u.role === 'ADMIN' ? 'admin' : 'utilisateur'}</Badge> },
     { header: 'Statut', cell: (u) => <Badge variant={u.enabled ? 'success' : 'warning'}>{u.enabled ? 'actif' : 'désactivé'}</Badge> },
     {
-      header: <span className={styles.visuallyHidden}>Actions</span>,
+      header: 'Actions',
+      hideHeader: true,
       cell: (u) => (
         <Row>
           <Button size="small" onClick={() => onEdit(u)} aria-label={`Modifier ${u.displayName}`}>Modifier</Button>

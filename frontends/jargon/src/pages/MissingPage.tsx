@@ -6,7 +6,7 @@ const columns: TableColumn<MissingDto>[] = [
   { header: 'Recherche', cell: (m) => <strong>{m.query}</strong> },
   { header: 'Nombre', cell: (m) => m.hits, numeric: true },
   { header: 'Dernière', cell: (m) => new Date(m.lastAt).toLocaleDateString('fr-FR') },
-  { header: '', cell: (m) => <LinkButton size="small" to={`/propose?term=${encodeURIComponent(m.query)}`}>Proposer</LinkButton> },
+  { header: 'Action', hideHeader: true, cell: (m) => <LinkButton size="small" to={`/propose?term=${encodeURIComponent(m.query)}`}>Proposer</LinkButton> },
 ]
 
 export default function MissingPage() {

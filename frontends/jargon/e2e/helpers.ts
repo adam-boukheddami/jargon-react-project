@@ -46,5 +46,5 @@ export async function loginAsDemo(page: Page, email: string) {
 }
 
 export async function openUsers(page: Page) {
-  await page.getByRole('link', { name: 'Gérer les utilisateurs' }).click()
+  await page.getByRole('link', { name: /gérer les utilisateurs/ }).click()
 }

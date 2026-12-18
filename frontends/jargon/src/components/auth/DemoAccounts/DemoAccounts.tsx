@@ -22,7 +22,7 @@ export default function DemoAccounts({ accounts, footnote, onUse }: DemoAccounts
     },
     { header: 'Email', cell: (a) => a.email },
     { header: 'Mot de passe', cell: (a) => <code>{a.password}</code> },
-    { header: '', cell: (a) => <Button variant="ghost" size="small" onClick={() => onUse(a)}>Utiliser</Button> },
+    { header: 'Action', hideHeader: true, cell: (a) => <Button variant="ghost" size="small" onClick={() => onUse(a)}>Utiliser</Button> },
   ]
 
   return (

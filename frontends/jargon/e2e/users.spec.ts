@@ -126,7 +126,7 @@ test('son propre compte ne peut être ni supprimé ni rétrogradé', async ({ pa
 
 test('la gestion des utilisateurs est réservée aux administrateurs', async ({ page }) => {
   await loginAsDemo(page, 'alice@example.com')
-  await expect(page.getByRole('link', { name: 'Gérer les utilisateurs' })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /gérer les utilisateurs/ })).toHaveCount(0)
   await page.goto('/users')
   await expect(page).toHaveURL('/')
 })
