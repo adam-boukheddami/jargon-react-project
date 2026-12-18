@@ -20,7 +20,7 @@ export default defineConfig({
     },
     {
       name: 'backend',
-      testMatch: /(auth|search|contribution)\.spec\.ts/,
+      testMatch: /(auth|search|contribution|session)\.spec\.ts/,
       dependencies: ['seed'],
       use: { ...devices['Desktop Chrome'], baseURL: BACKEND_FRONT },
     },
