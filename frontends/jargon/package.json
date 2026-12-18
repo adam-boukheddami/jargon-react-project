@@ -10,7 +10,9 @@
     "lint:styles": "sass --no-source-map src/styles/main.scss > /dev/null",
     "test:e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "seed": "node scripts/seed.ts",
+    "dev:mock": "VITE_API_MODE=mock vite"
   },
   "dependencies": {
     "clsx": "^2.1.1",

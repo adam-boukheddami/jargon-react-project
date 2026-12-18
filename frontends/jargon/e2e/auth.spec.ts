@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { goTo, loginAs } from './helpers'
+import { demoPassword } from './backend'
+import { goTo, loginAsDemo } from './helpers'
 
 test('redirige vers la connexion sans être connecté', async ({ page }) => {
   await page.goto('/glossary')
@@ -19,11 +20,11 @@ test('pré-remplit le formulaire avec un compte de démonstration', async ({ pag
   await page.goto('/login')
   await page.getByRole('row', { name: /bob@example.com/ }).getByRole('button', { name: 'Utiliser' }).click()
   await expect(page.getByLabel('Email')).toHaveValue('bob@example.com')
-  await expect(page.getByLabel('Mot de passe')).toHaveValue('bob123')
+  await expect(page.getByLabel('Mot de passe')).toHaveValue(demoPassword('bob@example.com'))
 })
 
 test('connexion puis déconnexion', async ({ page }) => {
-  await loginAs(page, 'alice@example.com', 'alice123')
+  await loginAsDemo(page, 'alice@example.com')
   await expect(page).toHaveURL('/')
   await expect(page.getByText('Alice Martin')).toBeVisible()
   await page.getByRole('button', { name: 'Déconnexion' }).click()
@@ -31,11 +32,11 @@ test('connexion puis déconnexion', async ({ page }) => {
 })
 
 test('la page Manques est réservée aux administrateurs', async ({ page }) => {
-  await loginAs(page, 'alice@example.com', 'alice123')
+  await loginAsDemo(page, 'alice@example.com')
   await expect(page.getByRole('link', { name: 'Manques' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Déconnexion' }).click()
 
-  await loginAs(page, 'admin@example.com', 'admin123')
+  await loginAsDemo(page, 'admin@example.com')
   await goTo(page, 'Manques')
   await expect(page.getByRole('heading', { name: 'Recherches sans résultat' })).toBeVisible()
   await expect(page.getByRole('cell', { name: 'OKR' })).toBeVisible()

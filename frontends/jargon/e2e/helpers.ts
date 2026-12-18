@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test'
+import { demoPassword } from './backend'
 
 export async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel('Email').fill(email)
@@ -38,4 +39,8 @@ export async function publishTerms(page: Page, names: string[]) {
     await card.getByRole('button', { name: 'Publier' }).click()
     await expect(card).toHaveCount(0)
   }
+}
+
+export async function loginAsDemo(page: Page, email: string) {
+  await loginAs(page, email, demoPassword(email))
 }

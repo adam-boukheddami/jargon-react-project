@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { goTo, loginAs } from './helpers'
+import { demoPassword } from './backend'
+import { goTo, loginAsDemo } from './helpers'
 
 test.beforeEach(async ({ page }) => {
-  await loginAs(page, 'bob@example.com', 'bob123')
+  await loginAsDemo(page, 'bob@example.com')
 })
 
 test('autocomplétion au clavier jusqu’à la fiche du terme', async ({ page }) => {
@@ -15,7 +16,7 @@ test('autocomplétion au clavier jusqu’à la fiche du terme', async ({ page })
   await expect(page.getByRole('option', { name: /MEP/ })).toHaveAttribute('aria-selected', 'true')
   await input.press('Enter')
 
-  await expect(page).toHaveURL('/terms/t-mep')
+  await expect(page).toHaveURL(/\/terms\/[\w-]+$/)
   await expect(page.getByRole('heading', { name: /MEP/ })).toContainText('Mise en production')
 })
 
