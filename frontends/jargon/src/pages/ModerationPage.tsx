@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type ContributionDto } from '../mocks/api'
-import ModerationCard from '../components/ModerationCard'
+import { ModerationCard } from '../components/moderation'
 import { Alert, Empty, Loading } from '../components/ui'
 
 export default function ModerationPage() {
